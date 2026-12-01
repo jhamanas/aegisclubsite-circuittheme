@@ -46,8 +46,9 @@ const MOBILE_PADS = [
 ];
 
 /**
- * Adapted vertical mobile composition with full circuit trace-drawing animations,
- * traveling luminous signal pulses, pulsing chip core, and subtle hand motion.
+ * Adapted vertical mobile composition with an open central copper circuit
+ * corridor so lines never disappear behind alternating tiles, GPU-safe trunk
+ * draw animations, and traveling luminous signal sparks.
  */
 export function MobileCircuitView({
   selectedPanelId,
@@ -56,7 +57,7 @@ export function MobileCircuitView({
   onSelectChip,
 }: MobileCircuitViewProps) {
   return (
-    <div className="relative mx-auto w-full max-w-[520px] px-4 pt-2 pb-16 md:hidden">
+    <div className="relative mx-auto w-full max-w-[520px] px-3 pt-2 pb-16 md:hidden">
       {/* Top artwork stage: Hand + Central Chip */}
       <div className="relative mx-auto aspect-[10/9.5] w-full max-w-[420px]">
         {/* Floating decorative dots with subtle pulse */}
@@ -202,48 +203,47 @@ export function MobileCircuitView({
         </motion.button>
       </div>
 
-      {/* Central downward copper bus & alternating organic branches */}
-      <div className="relative mt-2">
-        <svg
-          viewBox="0 0 100 1000"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute top-0 left-1/2 h-full w-24 -translate-x-1/2"
+      {/* Central downward copper corridor — always visible between alternating 45% tiles */}
+      <div className="relative -mt-2">
+        {/* Continuous twin vertical orange circuit lines inside open center channel */}
+        <div
+          className="pointer-events-none absolute top-0 bottom-4 left-1/2 z-0 flex w-4 -translate-x-1/2 justify-center gap-1.5"
           aria-hidden="true"
         >
-          <motion.path
-            d="M 46 0 L 46 1000"
-            stroke="#D97850"
-            strokeWidth="1.4"
-            opacity="0.78"
-            vectorEffect="non-scaling-stroke"
-            initial={skipIntro ? false : { pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: skipIntro ? 0 : 1.4, delay: skipIntro ? 0 : 0.35, ease: 'easeOut' }}
-          />
-          <motion.path
-            d="M 54 0 L 54 1000"
-            stroke="#A85B43"
-            strokeWidth="1.1"
-            opacity="0.6"
-            vectorEffect="non-scaling-stroke"
-            initial={skipIntro ? false : { pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: skipIntro ? 0 : 1.5, delay: skipIntro ? 0 : 0.45, ease: 'easeOut' }}
-          />
-          {/* Continuous traveling signal sparks down the vertical trunk */}
-          <ellipse rx="2.5" ry="5.5" fill="#E7E3D8" opacity="0.92">
-            <animateMotion dur="5.2s" repeatCount="indefinite" path="M 46 0 L 46 1000" />
-          </ellipse>
-          <ellipse rx="2.2" ry="4.5" fill="#F3A683" opacity="0.82">
-            <animateMotion dur="6.4s" begin="2.4s" repeatCount="indefinite" path="M 54 0 L 54 1000" />
-          </ellipse>
-        </svg>
+          <motion.div
+            initial={skipIntro ? false : { scaleY: 0 }}
+            animate={{ scaleY: 1 }}
+            transition={{ duration: skipIntro ? 0 : 1.3, delay: skipIntro ? 0 : 0.35, ease: 'easeOut' }}
+            style={{ transformOrigin: 'top center' }}
+            className="relative h-full w-[1.5px] bg-[#D97850]/90"
+          >
+            <motion.span
+              animate={{ top: ['0%', '98%'] }}
+              transition={{ duration: 5.5, repeat: Infinity, ease: 'linear' }}
+              className="absolute left-1/2 h-3 w-1.5 -translate-x-1/2 rounded-full bg-[#E7E3D8] shadow-[0_0_8px_#D97850]"
+            />
+          </motion.div>
 
-        <div className="relative z-10 flex flex-col gap-7 pt-5">
+          <motion.div
+            initial={skipIntro ? false : { scaleY: 0 }}
+            animate={{ scaleY: 1 }}
+            transition={{ duration: skipIntro ? 0 : 1.4, delay: skipIntro ? 0 : 0.45, ease: 'easeOut' }}
+            style={{ transformOrigin: 'top center' }}
+            className="relative h-full w-[1.5px] bg-[#A85B43]/75"
+          >
+            <motion.span
+              animate={{ top: ['0%', '98%'] }}
+              transition={{ duration: 6.8, delay: 2.5, repeat: Infinity, ease: 'linear' }}
+              className="absolute left-1/2 h-2.5 w-1 -translate-x-1/2 rounded-full bg-[#F3A683] shadow-[0_0_6px_#D97850]"
+            />
+          </motion.div>
+        </div>
+
+        <div className="relative z-10 flex flex-col gap-7 pt-6">
           {VISUAL_PANELS.map((panel, index) => {
             const alignRight = index % 2 === 1;
             const isSelected = selectedPanelId === panel.id;
-            const branchPath = 'M 0 24 Q 44 24 62 14 T 118 14';
+            const branchPath = 'M 0 28 Q 22 28 32 16 T 64 16';
 
             return (
               <motion.div
@@ -253,13 +253,14 @@ export function MobileCircuitView({
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 className={`relative flex items-center ${
-                  alignRight ? 'justify-end pr-1' : 'justify-start pl-1'
+                  alignRight ? 'justify-end' : 'justify-start'
                 }`}
               >
+                {/* Organic curved branch connecting the open center corridor cleanly to the tile edge */}
                 <svg
-                  viewBox="0 0 120 48"
-                  className={`pointer-events-none absolute top-1/2 h-12 w-28 -translate-y-1/2 ${
-                    alignRight ? 'left-[48%]' : 'right-[48%] -scale-x-100'
+                  viewBox="0 0 64 48"
+                  className={`pointer-events-none absolute top-1/2 z-10 h-12 w-[10%] -translate-y-1/2 ${
+                    alignRight ? 'left-[48.5%]' : 'right-[48.5%] -scale-x-100'
                   }`}
                   fill="none"
                   aria-hidden="true"
@@ -267,37 +268,37 @@ export function MobileCircuitView({
                   <motion.path
                     d={branchPath}
                     stroke={isSelected ? '#E7E3D8' : '#D97850'}
-                    strokeWidth={isSelected ? 2 : 1.5}
-                    opacity={isSelected ? 1 : 0.88}
+                    strokeWidth={isSelected ? 2.2 : 1.6}
+                    opacity={isSelected ? 1 : 0.92}
                     initial={skipIntro ? false : { pathLength: 0 }}
                     whileInView={{ pathLength: 1 }}
                     viewport={{ once: true, amount: 0.1 }}
-                    transition={{ duration: 0.75, delay: 0.1, ease: 'easeOut' }}
+                    transition={{ duration: 0.7, delay: 0.08, ease: 'easeOut' }}
                   />
                   <rect
-                    x="32"
-                    y="19"
+                    x="18"
+                    y="20"
                     width="6"
                     height="6"
                     fill="#171218"
                     stroke="#D97850"
-                    strokeWidth="1.1"
+                    strokeWidth="1.2"
                   />
-                  {/* Traveling spark along branch trace */}
-                  <circle r={isSelected ? 3 : 2.1} fill="#E7E3D8" opacity="0.9">
+                  <circle r={isSelected ? 2.8 : 2.1} fill="#E7E3D8" opacity="0.95">
                     <animateMotion
-                      dur={`${3.0 + (index % 3) * 0.6}s`}
-                      begin={`${(index % 4) * 0.45}s`}
+                      dur={`${2.6 + (index % 3) * 0.5}s`}
+                      begin={`${(index % 4) * 0.4}s`}
                       repeatCount="indefinite"
                       path={branchPath}
                     />
                   </circle>
                 </svg>
 
+                {/* 45% width tile keeps center corridor (45%..55%) completely open */}
                 <button
                   type="button"
                   onClick={() => onSelectPanel(panel)}
-                  className={`group relative w-[60%] max-w-[240px] text-left transition-all active:scale-[0.98] ${
+                  className={`group relative w-[45%] text-left transition-all active:scale-[0.98] ${
                     isSelected
                       ? 'ring-1 ring-[#E7E3D8]'
                       : 'border border-[#E7E3D8]/25 hover:border-[#D97850]/80'
@@ -312,22 +313,22 @@ export function MobileCircuitView({
                     className="w-full overflow-hidden"
                     style={{
                       aspectRatio: `${panel.width} / ${panel.height}`,
-                      maxHeight: '185px',
+                      maxHeight: '160px',
                     }}
                   >
                     <PanelArtwork panel={panel} isHovered={isSelected} />
                   </div>
-                  <div className="border-t border-[#D97850]/35 bg-[#171218]/92 px-2.5 py-2">
-                    <div className="flex items-center justify-between text-[9px] tracking-[0.18em] text-[#D97850] uppercase">
-                      <span>{panel.code}</span>
+                  <div className="border-t border-[#D97850]/35 bg-[#171218]/92 px-2 py-2">
+                    <div className="flex items-center justify-between text-[8.5px] tracking-[0.14em] text-[#D97850] uppercase">
+                      <span className="truncate">{panel.code}</span>
                       {panel.destinationType === 'external' && (
-                        <ArrowUpRight className="h-3 w-3 text-[#E7E3D8]/75" />
+                        <ArrowUpRight className="h-3 w-3 shrink-0 text-[#E7E3D8]/75" />
                       )}
                     </div>
-                    <div className="mt-0.5 font-sans text-xs font-medium text-[#E7E3D8]">
+                    <div className="mt-0.5 font-sans text-[11px] font-medium leading-tight text-[#E7E3D8]">
                       {panel.title}
                     </div>
-                    <div className="mt-0.5 text-[10px] leading-snug text-[#E7E3D8]/70">
+                    <div className="mt-1 text-[9.5px] leading-snug text-[#E7E3D8]/70">
                       {panel.shortDescription}
                     </div>
                   </div>
