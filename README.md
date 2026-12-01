@@ -1,32 +1,42 @@
-# React + TypeScript + Vite
+# AEGIS // Cyber Security Club · DSCE (Circuit Theme)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Interactive circuit-connected visual website for **AEGIS**, the official Cyber Security Club of the Department of Computer Science & Engineering (Cyber Security) at Dayananda Sagar College of Engineering (DSCE), Bengaluru.
 
-Currently, two official plugins are available:
+- **Live Site (GitHub Pages)**: https://jhamanas.github.io/aegisclubsite-circuittheme/
+- **Repository**: https://github.com/jhamanas/aegisclubsite-circuittheme
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Overview
 
-## React Compiler
+Built as an interactive risograph/circuit-board composition where a central microchip (`00-ABOUT`) branches outward through animated SVG copper pathways to 12 clickable club sections:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **About (`00-ABOUT`)** — AEGIS mission, stats, and connected branches
+- **Members & Teams (`01-MEMBERS`)** — Faculty, Founder Leads, Tech, Operations, Media, Cultural & Alumni
+- **Club Squads (`02-TEAMS`)** — Four student divisions
+- **Events & Hackathons (`03-EVENTS`)** — Glitchcraft 2.0, SANDBOX V2.0 & V1.0, Internal CTF, Decipher
+- **Event Gallery (`04-GALLERY`)** — Filterable event photography albums
+- **Achievements (`05-AWARDS`)** — Smart India Hackathon 2025, HackSky, Udaya 1.0, Code of Honour 2.0, IEEE Hyderabad & sports honors
+- **SANDBOX (`06-SANDBOX`)** & **GlitchCraft (`07-GLITCH`)** — Flagship fest & hackathon highlights
+- **Location (`08-LOCATION`)** — DSCE Bengaluru campus details & Google Maps link
+- **Founder Leads (`09-FOUNDERS`)**, **Faculty Convenors (`10-FACULTY`)**, **CTFs & Decipher (`11-CTF`)**, and **Contact Us (`12-CONTACT`)**
 
-## Expanding the Oxlint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+- React + TypeScript + Vite
+- Tailwind CSS
+- Framer Motion
+- React Router
+- Lucide React
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Running Locally
+
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Build & Lint
+
+```bash
+npm run build
+npm run lint
+```
