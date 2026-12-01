@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --forest-green: #164A35;
+  --deep-green: #0C3024;
+  --near-black: #171218;
+  --dark-burgundy: #26151D;
+  --copper-orange: #D97850;
+  --muted-orange: #A85B43;
+  --warm-white: #E7E3D8;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--near-black);
+  color: var(--warm-white);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Signature green-to-burgundy poster atmosphere matching the reference artwork */
+.poster-atmosphere {
+  background-color: #171218;
+  background-image:
+    radial-gradient(ellipse 95% 65% at 28% 22%, rgba(22, 74, 53, 0.96) 0%, rgba(12, 48, 36, 0.72) 48%, transparent 78%),
+    radial-gradient(ellipse 85% 58% at 78% 18%, rgba(22, 74, 53, 0.92) 0%, rgba(12, 48, 36, 0.6) 52%, transparent 80%),
+    radial-gradient(ellipse 80% 60% at 86% 84%, rgba(38, 21, 29, 0.95) 0%, rgba(23, 18, 24, 0.75) 55%, transparent 85%),
+    radial-gradient(ellipse 70% 50% at 22% 85%, rgba(23, 18, 24, 0.98) 0%, transparent 75%),
+    linear-gradient(158deg, #164A35 0%, #0C3024 38%, #171218 68%, #26151D 100%);
+}
+
+/* Fine analog risograph film grain overlay */
+.film-grain-layer {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: overlay;
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+/* Secondary coarse paper stipple */
+.paper-stipple-layer {
+  background-image: radial-gradient(rgba(231, 227, 216, 0.08) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(23, 18, 24, 0.25) 0.7px, transparent 0.7px);
+  background-size: 6px 6px, 9px 9px;
+  background-position: 0 0, 3px 3px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Subtle dark edge vignette */
+.poster-vignette {
+  background: radial-gradient(
+    ellipse 86% 86% at 50% 48%,
+    transparent 52%,
+    rgba(12, 16, 15, 0.38) 82%,
+    rgba(12, 8, 12, 0.74) 100%
+  );
+  pointer-events: none;
+}
+
+/* Distressed halftone filter utility for panel textures */
+.panel-grain {
+  filter: contrast(1.08) saturate(0.92);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0C3024;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #A85B43;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D97850;
+}

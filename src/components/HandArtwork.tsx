@@ -1,0 +1,70 @@
+import { motion } from 'framer-motion';
+
+interface HandArtworkProps {
+  /** Slightly intensifies copper highlight when central chip is active */
+  chipActive?: boolean;
+  skipIntro?: boolean;
+}
+
+/**
+ * Positioned so the wrist anchors flush to the top-left poster corner while
+ * the curled fingertips rest gracefully along the top edge of the central
+ * microchip without obscuring the internal silicon die.
+ */
+export function HandArtwork({ chipActive = false, skipIntro = false }: HandArtworkProps) {
+  return (
+    <motion.div
+      initial={skipIntro ? false : { opacity: 0, y: -14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: skipIntro ? 0.25 : 1.0, ease: [0.22, 1, 0.36, 1] }}
+      className="pointer-events-none absolute z-25 select-none"
+      style={{
+        left: '0%',
+        top: '-15.5%',
+        width: '68%',
+        height: '66.6%',
+        maskImage:
+          'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 2.5%, black 8%)',
+        WebkitMaskImage:
+          'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 2.5%, black 8%)',
+      }}
+      aria-hidden="true"
+    >
+      <motion.div
+        animate={{
+          y: [0, 2.5, 0],
+        }}
+        transition={{
+          duration: 9,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        }}
+        className="relative h-full w-full"
+      >
+        <img
+          src="/assets/hand-risograph.png"
+          alt="Illustration of human hand reaching toward central silicon microchip"
+          className="h-full w-full object-contain object-left-top transition-[filter] duration-500"
+          style={{
+            filter: chipActive
+              ? 'contrast(1.08) brightness(1.06) drop-shadow(0 16px 24px rgba(10, 8, 12, 0.62))'
+              : 'contrast(1.05) brightness(0.98) drop-shadow(0 16px 22px rgba(10, 8, 12, 0.56))',
+          }}
+        />
+        {/* Subtle warm contact bounce under the curled fingertips */}
+        <div
+          className="absolute transition-opacity duration-500"
+          style={{
+            left: '48%',
+            top: '56%',
+            width: '32%',
+            height: '16%',
+            background:
+              'radial-gradient(ellipse at center, rgba(217, 120, 80, 0.24) 0%, transparent 70%)',
+            opacity: chipActive ? 0.95 : 0.45,
+          }}
+        />
+      </motion.div>
+    </motion.div>
+  );
+}
