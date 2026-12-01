@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { CENTRAL_CHIP_BOUNDS, VISUAL_PANELS, type VisualPanelConfig } from '../data/circuitConfig';
 import { assetUrl } from '../utils/assetUrl';
+import { MobileRowDecoration } from './MobileDecorations';
 import { PanelArtwork } from './PanelArtwork';
 
 interface MobileCircuitViewProps {
@@ -82,6 +83,27 @@ export function MobileCircuitView({
             transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
             className="h-2 w-2 rounded-full bg-[#D97850]/90"
           />
+        </div>
+
+        {/* Floating crosshair cluster & vertical dots in open top spaces */}
+        <motion.div
+          initial={skipIntro ? false : { opacity: 0 }}
+          animate={{ opacity: 0.9 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="pointer-events-none absolute top-[54%] left-3"
+        >
+          <svg viewBox="0 0 36 36" className="h-8 w-8" fill="none">
+            <circle cx="18" cy="18" r="2.2" fill="#E7E3D8" />
+            <circle cx="18" cy="7" r="2.2" fill="#E7E3D8" />
+            <circle cx="18" cy="29" r="2.2" fill="#E7E3D8" />
+            <circle cx="7" cy="18" r="2.2" fill="#E7E3D8" />
+            <circle cx="29" cy="18" r="2.2" fill="#E7E3D8" />
+          </svg>
+        </motion.div>
+        <div className="pointer-events-none absolute top-[48%] right-5 flex flex-col gap-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#E7E3D8]/85" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#E7E3D8]/85" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#E7E3D8]/85" />
         </div>
 
         {/* Hand Illustration with subtle living float */}
@@ -256,6 +278,9 @@ export function MobileCircuitView({
                   alignRight ? 'justify-end' : 'justify-start'
                 }`}
               >
+                {/* Background symbols & floating dots in the open opposite half */}
+                <MobileRowDecoration index={index} alignRight={alignRight} />
+
                 {/* Organic curved branch connecting the open center corridor cleanly to the tile edge */}
                 <svg
                   viewBox="0 0 64 48"
