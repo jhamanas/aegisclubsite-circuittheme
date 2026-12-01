@@ -6,6 +6,7 @@ import { PanelArtwork } from './PanelArtwork';
 
 interface MobileCircuitViewProps {
   selectedPanelId: string | null;
+  skipIntro?: boolean;
   onSelectPanel: (panel: VisualPanelConfig) => void;
   onSelectChip: () => void;
 }
@@ -45,12 +46,12 @@ const MOBILE_PADS = [
 ];
 
 /**
- * Adapted vertical mobile composition preserving the hand -> central chip ->
- * downward branching copper circuit pathways -> asymmetrical visual panels
- * visual narrative with touch-friendly hit targets and readable labels.
+ * Adapted vertical mobile composition with full circuit trace-drawing animations,
+ * traveling luminous signal pulses, pulsing chip core, and subtle hand motion.
  */
 export function MobileCircuitView({
   selectedPanelId,
+  skipIntro = false,
   onSelectPanel,
   onSelectChip,
 }: MobileCircuitViewProps) {
@@ -58,34 +59,70 @@ export function MobileCircuitView({
     <div className="relative mx-auto w-full max-w-[520px] px-4 pt-2 pb-16 md:hidden">
       {/* Top artwork stage: Hand + Central Chip */}
       <div className="relative mx-auto aspect-[10/9.5] w-full max-w-[420px]">
-        {/* Floating decorative dots */}
-        <div className="pointer-events-none absolute top-14 right-6 flex gap-3.5">
+        {/* Floating decorative dots with subtle pulse */}
+        <motion.div
+          initial={skipIntro ? false : { opacity: 0, scale: 0.6 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5, delay: skipIntro ? 0 : 0.2 }}
+          className="pointer-events-none absolute top-14 right-6 flex gap-3.5"
+        >
           <span className="h-2.5 w-2.5 rounded-full bg-[#E7E3D8]/90" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#E7E3D8]/90" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#E7E3D8]/90" />
-        </div>
+        </motion.div>
         <div className="pointer-events-none absolute top-11 left-6 flex gap-5">
-          <span className="h-2 w-2 rounded-full bg-[#D97850]/90" />
-          <span className="h-2 w-2 rounded-full bg-[#D97850]/90" />
+          <motion.span
+            animate={{ opacity: [0.95, 0.45, 0.95], scale: [1, 1.15, 1] }}
+            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+            className="h-2 w-2 rounded-full bg-[#D97850]/90"
+          />
+          <motion.span
+            animate={{ opacity: [0.55, 0.95, 0.55] }}
+            transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+            className="h-2 w-2 rounded-full bg-[#D97850]/90"
+          />
         </div>
 
-        {/* Hand Illustration flush to top-left with fingers resting at top edge of chip */}
-        <img
-          src={assetUrl('/assets/hand-risograph.png')}
-          alt="Human hand reaching toward central silicon microchip"
-          className="pointer-events-none absolute -top-12 -left-4 z-25 w-[76%] object-contain"
+        {/* Hand Illustration with subtle living float */}
+        <motion.div
+          initial={skipIntro ? false : { opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: skipIntro ? 0.25 : 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none absolute -top-12 -left-4 z-25 w-[76%]"
+        >
+          <motion.img
+            animate={{ y: [0, 3, 0] }}
+            transition={{ duration: 8.5, repeat: Infinity, ease: 'easeInOut' }}
+            src={assetUrl('/assets/hand-risograph.png')}
+            alt="Human hand reaching toward central silicon microchip"
+            className="h-auto w-full object-contain"
+            style={{
+              filter: 'drop-shadow(0 12px 18px rgba(10,8,12,0.55))',
+              maskImage: 'linear-gradient(to right, transparent 0%, black 10%)',
+              WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 10%)',
+            }}
+          />
+        </motion.div>
+
+        {/* Central Chip ambient glow */}
+        <motion.div
+          animate={{ opacity: [0.35, 0.65, 0.35] }}
+          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute bottom-0 left-1/2 z-10 h-[48%] w-[54%] -translate-x-1/2 rounded-xl"
           style={{
-            filter: 'drop-shadow(0 12px 18px rgba(10,8,12,0.55))',
-            maskImage: 'linear-gradient(to right, transparent 0%, black 10%)',
-            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 10%)',
+            background:
+              'radial-gradient(circle at 55% 65%, rgba(217, 120, 80, 0.28) 0%, transparent 72%)',
           }}
         />
 
-        {/* Central Chip with full radial traces & specular corner flare */}
-        <button
+        {/* Central Chip with animated radial traces, core die & star flare */}
+        <motion.button
           type="button"
+          initial={skipIntro ? false : { opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: skipIntro ? 0.2 : 0.75, delay: skipIntro ? 0 : 0.12 }}
           onClick={onSelectChip}
-          aria-label="Inspect Central Silicon Microchip Core"
+          aria-label="About AEGIS Club — Inspect Central Club Core"
           className="absolute bottom-2 left-1/2 z-20 h-[44%] w-[48%] -translate-x-1/2 overflow-hidden rounded-[10px] border border-[#D97850]/45 bg-[#171218] shadow-[0_10px_26px_rgba(10,8,12,0.72)] active:scale-[0.98]"
         >
           <svg
@@ -108,59 +145,113 @@ export function MobileCircuitView({
             />
             <g stroke="#D97850" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               {MOBILE_CHIP_TRACES.map((d, idx) => (
-                <path key={idx} d={d} />
+                <motion.path
+                  key={idx}
+                  d={d}
+                  initial={skipIntro ? false : { pathLength: 0, opacity: 0.35 }}
+                  animate={{ pathLength: 1, opacity: 0.92 }}
+                  transition={{
+                    pathLength: {
+                      duration: skipIntro ? 0 : 1.0,
+                      delay: skipIntro ? 0 : 0.2 + idx * 0.03,
+                      ease: 'easeOut',
+                    },
+                    opacity: { duration: 0.3 },
+                  }}
+                />
               ))}
             </g>
             {MOBILE_PADS.map(([cx, cy], idx) => (
-              <circle key={idx} cx={cx} cy={cy} r={3.8} fill="#D97850" />
+              <motion.circle
+                key={idx}
+                cx={cx}
+                cy={cy}
+                r={3.8}
+                fill="#D97850"
+                initial={skipIntro ? false : { scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 0.95 }}
+                transition={{ delay: skipIntro ? 0 : 0.45 + idx * 0.03, duration: 0.25 }}
+              />
             ))}
             <rect x={474} y={504} width={56} height={56} rx={2} fill="#1A1318" stroke="#D97850" strokeWidth={2} />
-            <circle cx={502} cy={532} r={4.5} fill="#D97850" />
-            <path
+            <rect
+              x={484}
+              y={514}
+              width={36}
+              height={36}
+              stroke="#A85B43"
+              strokeWidth={0.9}
+              strokeDasharray="3 2"
+              opacity={0.75}
+            />
+            <motion.circle
+              cx={502}
+              cy={532}
+              r={4.5}
+              fill="#D97850"
+              animate={{ opacity: [0.45, 1, 0.45], scale: [0.9, 1.22, 0.9] }}
+              transition={{ duration: 3.0, repeat: Infinity, ease: 'easeInOut' }}
+            />
+            <motion.path
               d="M 648 646 L 650 660 L 664 662 L 650 664 L 648 678 L 646 664 L 632 662 L 646 660 Z"
               fill="#E7E3D8"
-              opacity={0.85}
+              animate={{ opacity: [0.5, 0.95, 0.5], scale: [0.95, 1.12, 0.95] }}
+              transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
             />
           </svg>
-        </button>
+        </motion.button>
       </div>
 
       {/* Central downward copper bus & alternating organic branches */}
       <div className="relative mt-2">
         <svg
-          viewBox="0 0 100 100"
+          viewBox="0 0 100 1000"
           preserveAspectRatio="none"
           className="pointer-events-none absolute top-0 left-1/2 h-full w-24 -translate-x-1/2"
           aria-hidden="true"
         >
-          <path
-            d="M 46 0 L 46 100"
+          <motion.path
+            d="M 46 0 L 46 1000"
             stroke="#D97850"
-            strokeWidth="1.2"
-            opacity="0.72"
+            strokeWidth="1.4"
+            opacity="0.78"
             vectorEffect="non-scaling-stroke"
+            initial={skipIntro ? false : { pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: skipIntro ? 0 : 1.4, delay: skipIntro ? 0 : 0.35, ease: 'easeOut' }}
           />
-          <path
-            d="M 54 0 L 54 100"
+          <motion.path
+            d="M 54 0 L 54 1000"
             stroke="#A85B43"
-            strokeWidth="1"
-            opacity="0.58"
+            strokeWidth="1.1"
+            opacity="0.6"
             vectorEffect="non-scaling-stroke"
+            initial={skipIntro ? false : { pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: skipIntro ? 0 : 1.5, delay: skipIntro ? 0 : 0.45, ease: 'easeOut' }}
           />
+          {/* Continuous traveling signal sparks down the vertical trunk */}
+          <ellipse rx="2.5" ry="5.5" fill="#E7E3D8" opacity="0.92">
+            <animateMotion dur="5.2s" repeatCount="indefinite" path="M 46 0 L 46 1000" />
+          </ellipse>
+          <ellipse rx="2.2" ry="4.5" fill="#F3A683" opacity="0.82">
+            <animateMotion dur="6.4s" begin="2.4s" repeatCount="indefinite" path="M 54 0 L 54 1000" />
+          </ellipse>
         </svg>
 
         <div className="relative z-10 flex flex-col gap-7 pt-5">
           {VISUAL_PANELS.map((panel, index) => {
             const alignRight = index % 2 === 1;
             const isSelected = selectedPanelId === panel.id;
+            const branchPath = 'M 0 24 Q 44 24 62 14 T 118 14';
 
             return (
               <motion.div
                 key={panel.id}
-                initial={{ opacity: 0, y: 12 }}
+                initial={skipIntro ? false : { opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-20px' }}
-                transition={{ duration: 0.4 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 className={`relative flex items-center ${
                   alignRight ? 'justify-end pr-1' : 'justify-start pl-1'
                 }`}
@@ -173,11 +264,15 @@ export function MobileCircuitView({
                   fill="none"
                   aria-hidden="true"
                 >
-                  <path
-                    d="M 0 24 Q 44 24 62 14 T 118 14"
+                  <motion.path
+                    d={branchPath}
                     stroke={isSelected ? '#E7E3D8' : '#D97850'}
-                    strokeWidth={isSelected ? 2 : 1.4}
-                    opacity={isSelected ? 1 : 0.85}
+                    strokeWidth={isSelected ? 2 : 1.5}
+                    opacity={isSelected ? 1 : 0.88}
+                    initial={skipIntro ? false : { pathLength: 0 }}
+                    whileInView={{ pathLength: 1 }}
+                    viewport={{ once: true, amount: 0.1 }}
+                    transition={{ duration: 0.75, delay: 0.1, ease: 'easeOut' }}
                   />
                   <rect
                     x="32"
@@ -188,6 +283,15 @@ export function MobileCircuitView({
                     stroke="#D97850"
                     strokeWidth="1.1"
                   />
+                  {/* Traveling spark along branch trace */}
+                  <circle r={isSelected ? 3 : 2.1} fill="#E7E3D8" opacity="0.9">
+                    <animateMotion
+                      dur={`${3.0 + (index % 3) * 0.6}s`}
+                      begin={`${(index % 4) * 0.45}s`}
+                      repeatCount="indefinite"
+                      path={branchPath}
+                    />
+                  </circle>
                 </svg>
 
                 <button

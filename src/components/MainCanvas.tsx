@@ -175,6 +175,7 @@ export function MainCanvas() {
       {/* MOBILE: Adapted Vertical Circuit Flow */}
       <MobileCircuitView
         selectedPanelId={selectedPanelId}
+        skipIntro={skipIntro}
         onSelectPanel={handleSelectPanel}
         onSelectChip={handleSelectChip}
       />
