@@ -1,3 +1,4 @@
+import { assetUrl } from '../utils/assetUrl';
 import {
   AEGIS_ACHIEVEMENTS,
   AEGIS_EVENTS,
@@ -358,7 +359,7 @@ export const VISUAL_PANELS: VisualPanelConfig[] = [
     position: { x: 778, y: 515 },
     width: 142,
     height: 144,
-    imageSrc: '/assets/panel-handprint.jpg',
+    imageSrc: assetUrl('/assets/panel-handprint.jpg'),
     visualType: 'handprint',
     destinationType: 'internal',
     destinationUrl: '/node/teams',
@@ -469,7 +470,7 @@ export const VISUAL_PANELS: VisualPanelConfig[] = [
     position: { x: 652, y: 795 },
     width: 140,
     height: 138,
-    imageSrc: '/assets/panel-face.jpg',
+    imageSrc: assetUrl('/assets/panel-face.jpg'),
     visualType: 'portrait',
     destinationType: 'internal',
     destinationUrl: '/node/achievements',

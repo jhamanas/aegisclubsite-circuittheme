@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { assetUrl } from '../utils/assetUrl';
 
 interface HandArtworkProps {
   /** Slightly intensifies copper highlight when central chip is active */
@@ -42,7 +43,7 @@ export function HandArtwork({ chipActive = false, skipIntro = false }: HandArtwo
         className="relative h-full w-full"
       >
         <img
-          src="/assets/hand-risograph.png"
+          src={assetUrl('/assets/hand-risograph.png')}
           alt="Illustration of human hand reaching toward central silicon microchip"
           className="h-full w-full object-contain object-left-top transition-[filter] duration-500"
           style={{

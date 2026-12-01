@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { CENTRAL_CHIP_BOUNDS, VISUAL_PANELS, type VisualPanelConfig } from '../data/circuitConfig';
+import { assetUrl } from '../utils/assetUrl';
 import { PanelArtwork } from './PanelArtwork';
 
 interface MobileCircuitViewProps {
@@ -70,7 +71,7 @@ export function MobileCircuitView({
 
         {/* Hand Illustration flush to top-left with fingers resting at top edge of chip */}
         <img
-          src="/assets/hand-risograph.png"
+          src={assetUrl('/assets/hand-risograph.png')}
           alt="Human hand reaching toward central silicon microchip"
           className="pointer-events-none absolute -top-12 -left-4 z-25 w-[76%] object-contain"
           style={{

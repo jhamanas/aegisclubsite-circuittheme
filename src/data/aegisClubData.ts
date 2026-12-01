@@ -1,3 +1,5 @@
+import { assetUrl } from '../utils/assetUrl';
+
 export interface AegisMember {
   id: number;
   name: string;
@@ -337,7 +339,7 @@ export const AEGIS_MEMBERS: AegisMember[] = [
     role: 'Student',
     team: 'Tech',
     year: '3rd',
-    imageUrl: '/assets/club/members/vinay_madival.png',
+    imageUrl: assetUrl('/assets/club/members/vinay_madival.png'),
     bio: 'Cybersecurity Enthusiast • Exploring Emerging Tech.',
     socialLinks: { linkedin: 'https://www.linkedin.com/in/vinay-madival-ab9059320', github: 'https://github.com/VINAYMADIVAL', email: 'vinay1234madival@gmail.com' },
   },
@@ -553,7 +555,7 @@ export const AEGIS_EVENTS: AegisEvent[] = [
     date: '1st March, 2025',
     location: 'Dayananda Sagar College of Engineering, Bangalore',
     eligibility: '48+ Projects · 240+ Participants · ₹65,000+ Prize Pool',
-    thumbnail: '/assets/club/events/sandbox.png',
+    thumbnail: assetUrl('/assets/club/events/sandbox.png'),
     description: '24-hour cybersecurity hackathon bringing students across the country together. Winning projects included MalBox (DedSec), Binary Betrayal (GrenckDevs), and Sentinel (RecycleWin).',
     missionId: 'RECURZIVE-V2',
     ctaLink: 'https://aegis-sandbox.devfolio.co/overview',
@@ -568,7 +570,7 @@ export const AEGIS_EVENTS: AegisEvent[] = [
     date: '27th February, 2025',
     location: 'Dayananda Sagar College of Engineering, Bangalore',
     eligibility: '50+ Teams · 6 Events · ₹10,000+ Prize Pool',
-    thumbnail: '/assets/club/events/glitchcraft.png',
+    thumbnail: assetUrl('/assets/club/events/glitchcraft.png'),
     description: 'A dynamic multi-disciplinary festival bridging academic excellence, CTFs, gaming, and creative arts.',
     missionId: 'GLITCHCRAFT-001',
     focusAreas: ['Decipher Blitz', 'Escape the Enigma', 'Hack-A-Note', 'Reelity Show'],
@@ -678,7 +680,7 @@ export const AEGIS_ACHIEVEMENTS: AegisAchievement[] = [
     date: '2025',
     description: 'Won the Smart India Hackathon 2025 as part of Team Dedsec.',
     members: ['R Aswin', 'Ritisha Bhattacharjee', 'Shreyas Reddy B', 'H Sanjay'],
-    image: '/assets/club/achivmembers/sih.JPG',
+    image: assetUrl('/assets/club/achivmembers/sih.JPG'),
     imagePosition: 'center 38%',
   },
   {
@@ -689,7 +691,7 @@ export const AEGIS_ACHIEVEMENTS: AegisAchievement[] = [
     date: '2025',
     description: 'Won 3rd place at HackSky: Pan India Hackathon (48hr) organized by Kaspersky at MIT Bengaluru.',
     members: ['Karan Jain', 'Samarth B C', 'Saqlain Ahmed'],
-    image: '/assets/club/achivmembers/karn1.jpeg',
+    image: assetUrl('/assets/club/achivmembers/karn1.jpeg'),
     imagePosition: 'center 48%',
   },
   {
@@ -810,9 +812,9 @@ export const AEGIS_LOCATION = {
   facultyCoordinator: 'Dr. Deepthi V S (Asst. Professor, CSE - Cyber Security)',
   studentCoordinators: ['Lochan A', 'Dhruthi G P', 'Samarth B C'],
   venueImages: [
-    '/assets/club/events/sandbox-venue.png',
-    '/assets/club/events/event-1.png',
-    '/assets/club/events/event-2.png',
+    assetUrl('/assets/club/events/sandbox-venue.png'),
+    assetUrl('/assets/club/events/event-1.png'),
+    assetUrl('/assets/club/events/event-2.png'),
   ],
 } as const;
 
