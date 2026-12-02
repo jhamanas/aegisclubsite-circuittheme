@@ -11,13 +11,16 @@ import {
   Mail,
   MapPin,
   Phone,
+  Search,
   Send,
   Share2,
   Trophy,
   Users,
+  X,
 } from 'lucide-react';
 import { useMemo, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { AegisBrandBadge } from './AegisBrandBadge';
 import {
   AEGIS_ABOUT,
   AEGIS_ACHIEVEMENTS,
@@ -71,6 +74,9 @@ function MemberPortrait({ member }: { member: AegisMember }) {
 export function AboutClubView() {
   return (
     <div className="sm:pl-6">
+      <div className="mb-4">
+        <AegisBrandBadge subtitle="DAYANANDA SAGAR COLLEGE OF ENGINEERING" />
+      </div>
       <div className="flex items-center gap-2.5 text-[10px] tracking-[0.24em] text-[#D97850] uppercase">
         <Cpu className="h-4 w-4" />
         <span>{AEGIS_ABOUT.badge}</span>
@@ -170,36 +176,85 @@ export function AboutClubView() {
 export function MembersSectionView() {
   const filters = ['All', 'Faculty', 'Founder Leads', 'Tech', 'Operations', 'Media', 'Cultural'] as const;
   const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]>('All');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const filterCounts = useMemo(() => {
+    const counts: Record<(typeof filters)[number], number> = {
+      All: AEGIS_MEMBERS.length,
+      Faculty: AEGIS_MEMBERS.filter((m) => m.role === 'Faculty').length,
+      'Founder Leads': AEGIS_MEMBERS.filter((m) => m.role === 'Founder Leads').length,
+      Tech: AEGIS_MEMBERS.filter((m) => m.team === 'Tech').length,
+      Operations: AEGIS_MEMBERS.filter((m) => m.team === 'Operations').length,
+      Media: AEGIS_MEMBERS.filter((m) => m.team === 'Media').length,
+      Cultural: AEGIS_MEMBERS.filter((m) => m.team === 'Cultural').length,
+    };
+    return counts;
+  }, []);
 
   const visibleMembers = useMemo(() => {
-    if (activeFilter === 'All') return AEGIS_MEMBERS;
-    if (activeFilter === 'Faculty' || activeFilter === 'Founder Leads') {
-      return AEGIS_MEMBERS.filter((m) => m.role === activeFilter);
-    }
-    return AEGIS_MEMBERS.filter((m) => m.team === activeFilter);
-  }, [activeFilter]);
+    const base =
+      activeFilter === 'All'
+        ? AEGIS_MEMBERS
+        : activeFilter === 'Faculty' || activeFilter === 'Founder Leads'
+          ? AEGIS_MEMBERS.filter((m) => m.role === activeFilter)
+          : AEGIS_MEMBERS.filter((m) => m.team === activeFilter);
+
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return base;
+    return base.filter(
+      (m) =>
+        m.name.toLowerCase().includes(q) ||
+        m.position.toLowerCase().includes(q) ||
+        (m.team && m.team.toLowerCase().includes(q)) ||
+        (m.year && m.year.toLowerCase().includes(q)) ||
+        (m.bio && m.bio.toLowerCase().includes(q))
+    );
+  }, [activeFilter, searchQuery]);
 
   return (
-    <div className="mt-8 space-y-5">
-      <div className="flex flex-wrap items-center gap-2">
-        {filters.map((filter) => (
-          <button
-            key={filter}
-            type="button"
-            onClick={() => setActiveFilter(filter)}
-            className={`cursor-pointer border px-2.5 py-1 text-[10px] tracking-[0.16em] uppercase transition-colors ${
-              activeFilter === filter
-                ? 'border-[#D97850] bg-[#26151D] text-[#E7E3D8]'
-                : 'border-[#E7E3D8]/20 bg-[#171218]/70 text-[#E7E3D8]/65 hover:border-[#D97850]/60'
-            }`}
-          >
-            {filter}
-          </button>
-        ))}
+    <div className="mt-8 space-y-4">
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {filters.map((filter) => (
+            <button
+              key={filter}
+              type="button"
+              onClick={() => setActiveFilter(filter)}
+              className={`cursor-pointer border px-2.5 py-1 text-[10px] tracking-[0.14em] uppercase transition-colors ${
+                activeFilter === filter
+                  ? 'border-[#D97850] bg-[#26151D] text-[#E7E3D8]'
+                  : 'border-[#E7E3D8]/20 bg-[#171218]/70 text-[#E7E3D8]/70 hover:border-[#D97850]/60'
+              }`}
+            >
+              {filter} ({filterCounts[filter]})
+            </button>
+          ))}
+        </div>
+
+        <label className="relative flex w-full items-center sm:max-w-xs">
+          <Search className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[#D97850]/80" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search name, role, squad..."
+            className="w-full border border-[#E7E3D8]/25 bg-[#171218]/85 py-1.5 pr-7 pl-8 text-xs text-[#E7E3D8] placeholder:text-[#E7E3D8]/40 focus:border-[#D97850] focus:outline-none"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear member search"
+              className="absolute right-2 cursor-pointer text-[#E7E3D8]/55 hover:text-[#E7E3D8]"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </label>
       </div>
 
       <div className="text-[10px] tracking-[0.18em] text-[#E7E3D8]/55 uppercase">
-        Showing {visibleMembers.length} AEGIS Members
+        Showing {visibleMembers.length} of {AEGIS_MEMBERS.length} AEGIS Members
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

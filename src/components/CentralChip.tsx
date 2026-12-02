@@ -249,14 +249,21 @@ export function CentralChip({
           </g>
         </svg>
 
-        {/* Hover micro-label on chip */}
+        {/* Persistent interactive label on chip so new visitors know it is clickable */}
         <div
-          className={`pointer-events-none absolute bottom-2.5 left-3 flex items-center gap-2 text-[9px] tracking-[0.22em] uppercase transition-opacity duration-300 ${
-            isHovered ? 'opacity-95' : 'opacity-0'
+          className={`pointer-events-none absolute right-2 bottom-2 left-2 flex items-center justify-between gap-1.5 rounded-[4px] border px-2 py-1 text-[clamp(7.5px,0.7vw,9px)] tracking-[0.12em] uppercase backdrop-blur-sm transition-all duration-300 ${
+            isHovered
+              ? 'border-[#D97850] bg-[#26151D]/95 text-[#E7E3D8] shadow-[0_0_14px_rgba(217,120,80,0.45)]'
+              : 'border-[#D97850]/45 bg-[#171218]/88 text-[#E7E3D8]/92'
           }`}
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-[#D97850]" />
-          <span className="text-[#E7E3D8]">AEGIS CORE // ABOUT US</span>
+          <span className="flex items-center gap-1.5 whitespace-nowrap">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D97850] shadow-[0_0_6px_#D97850]" />
+            <span className="font-medium">00 · ABOUT</span>
+          </span>
+          <span className="shrink-0 whitespace-nowrap text-[#D97850]">
+            {isHovered ? 'ENTER →' : 'OPEN ›'}
+          </span>
         </div>
       </div>
     </motion.div>

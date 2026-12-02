@@ -58,7 +58,7 @@ export function MobileCircuitView({
   onSelectChip,
 }: MobileCircuitViewProps) {
   return (
-    <div className="relative mx-auto w-full max-w-[520px] px-3 pt-2 pb-16 md:hidden">
+    <div className="relative mx-auto w-full max-w-[520px] px-3 pt-24 pb-16 md:hidden">
       {/* Top artwork stage: Hand + Central Chip */}
       <div className="relative mx-auto aspect-[10/9.5] w-full max-w-[420px]">
         {/* Floating decorative dots with subtle pulse */}
@@ -222,7 +222,19 @@ export function MobileCircuitView({
               transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
             />
           </svg>
+          <div className="pointer-events-none absolute right-2 bottom-1.5 left-2 flex items-center justify-between rounded-[3px] border border-[#D97850]/55 bg-[#171218]/90 px-2 py-0.5 text-[8.5px] tracking-[0.14em] text-[#E7E3D8] uppercase">
+            <span>00 · About AEGIS</span>
+            <span className="text-[#D97850]">Tap →</span>
+          </div>
         </motion.button>
+      </div>
+
+      {/* Clear mobile tap guide before the branch cards */}
+      <div className="mt-2 mb-1 flex items-center justify-center">
+        <div className="inline-flex items-center gap-2 border border-[#D97850]/40 bg-[#141116]/85 px-3 py-1 text-[9px] tracking-[0.16em] text-[#E7E3D8]/85 uppercase">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#D97850]" />
+          <span>Tap core chip above or any card below</span>
+        </div>
       </div>
 
       {/* Central downward copper corridor — always visible between alternating 45% tiles */}
@@ -355,6 +367,10 @@ export function MobileCircuitView({
                     </div>
                     <div className="mt-1 text-[9.5px] leading-snug text-[#E7E3D8]/70">
                       {panel.shortDescription}
+                    </div>
+                    <div className="mt-1.5 flex items-center justify-between gap-2 border-t border-[#E7E3D8]/10 pt-1 text-[8px] tracking-[0.12em] text-[#D97850] uppercase">
+                      <span className="min-w-0 truncate">{panel.category}</span>
+                      <span className="shrink-0 whitespace-nowrap">Explore →</span>
                     </div>
                   </div>
                 </button>

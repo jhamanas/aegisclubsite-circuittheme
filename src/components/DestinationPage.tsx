@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Radio } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUp, Radio } from 'lucide-react';
 import { useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
@@ -7,6 +7,7 @@ import {
   VISUAL_PANELS,
   type VisualPanelConfig,
 } from '../data/circuitConfig';
+import { AegisBrandBadge } from './AegisBrandBadge';
 import {
   AboutClubView,
   AchievementsSectionView,
@@ -62,18 +63,25 @@ export function DestinationPage() {
     );
   }
 
-  const internalPanels = VISUAL_PANELS.filter((p) => p.destinationType === 'internal');
-  const currentInternalIdx = panel
-    ? internalPanels.findIndex((p) => p.id === panel.id)
-    : -1;
-  const prevPanel =
-    currentInternalIdx > 0
-      ? internalPanels[currentInternalIdx - 1]
-      : internalPanels[internalPanels.length - 1];
-  const nextPanel =
-    currentInternalIdx >= 0 && currentInternalIdx < internalPanels.length - 1
-      ? internalPanels[currentInternalIdx + 1]
-      : internalPanels[0];
+  const internalRoutes = [
+    { title: 'About AEGIS Club', destinationUrl: '/node/core-processor', code: '00-ABOUT' },
+    ...VISUAL_PANELS.filter((p) => p.destinationType === 'internal').map((p) => ({
+      title: p.title,
+      destinationUrl: p.destinationUrl,
+      code: p.code.replace('AEGIS // ', ''),
+    })),
+  ];
+  const currentRouteIdx = isCore
+    ? 0
+    : internalRoutes.findIndex((r) => r.destinationUrl === `/node/${slug}`);
+  const prevTarget =
+    currentRouteIdx > 0
+      ? internalRoutes[currentRouteIdx - 1]
+      : internalRoutes[internalRoutes.length - 1];
+  const nextTarget =
+    currentRouteIdx >= 0 && currentRouteIdx < internalRoutes.length - 1
+      ? internalRoutes[currentRouteIdx + 1]
+      : internalRoutes[0];
 
   const matchingPaths = isCore
     ? CIRCUIT_PATHS
@@ -85,26 +93,51 @@ export function DestinationPage() {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.35 }}
-      className="poster-atmosphere relative min-h-screen w-full overflow-x-hidden pb-20"
+      className="poster-atmosphere relative min-h-screen w-full overflow-x-clip pb-20"
     >
       <div className="paper-stipple-layer fixed inset-0 z-0" />
       <div className="film-grain-layer fixed inset-0 z-0" />
       <div className="poster-vignette fixed inset-0 z-0" />
 
-      {/* Top archival trace return bar */}
-      <header className="relative z-20 mx-auto flex max-w-5xl items-center justify-between border-b border-[#D97850]/25 px-5 py-4 sm:px-8">
-        <button
-          type="button"
-          onClick={() => navigate('/')}
-          className="group inline-flex cursor-pointer items-center gap-2.5 text-[11px] tracking-[0.22em] text-[#E7E3D8] uppercase transition-colors hover:text-[#D97850]"
-        >
-          <ArrowLeft className="h-4 w-4 text-[#D97850] transition-transform group-hover:-translate-x-1" />
-          <span>Circuit Matrix</span>
-        </button>
+      {/* Sticky Top Navigation Header — always accessible while scrolling */}
+      <header className="sticky top-0 z-40 border-b border-[#D97850]/30 bg-[#0D281D]/92 backdrop-blur-md">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2.5 sm:px-8">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <AegisBrandBadge compact linkHome />
+            <button
+              type="button"
+              onClick={() => navigate('/')}
+              className="group inline-flex shrink-0 cursor-pointer items-center gap-1.5 border border-[#D97850]/45 bg-[#171218]/75 px-2.5 py-1.5 text-[10px] tracking-[0.16em] text-[#E7E3D8] uppercase transition-colors hover:border-[#D97850] hover:bg-[#26151D] hover:text-[#D97850]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5 text-[#D97850] transition-transform group-hover:-translate-x-0.5" />
+              <span>Circuit Map</span>
+            </button>
+          </div>
 
-        <div className="flex items-center gap-3 text-[10px] tracking-[0.2em] text-[#E7E3D8]/65 uppercase">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#D97850]" />
-          <span>{isCore ? 'CLUB // 00-ABOUT' : panel?.code}</span>
+          <div className="flex items-center gap-1.5 text-[10px] tracking-[0.14em] uppercase">
+            <Link
+              to={prevTarget.destinationUrl}
+              title={`Previous: ${prevTarget.title}`}
+              className="inline-flex items-center gap-1 border border-[#E7E3D8]/20 bg-[#171218]/75 px-2 py-1.5 text-[#E7E3D8]/80 transition-colors hover:border-[#D97850] hover:text-[#D97850]"
+            >
+              <ArrowLeft className="h-3 w-3" />
+              <span className="hidden md:inline">Prev</span>
+            </Link>
+            <div className="hidden items-center gap-2 border border-[#D97850]/35 bg-[#171218]/85 px-2.5 py-1.5 text-[#E7E3D8]/90 sm:inline-flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D97850]" />
+              <span className="max-w-[160px] truncate">
+                {isCore ? '00 · About AEGIS' : panel?.title}
+              </span>
+            </div>
+            <Link
+              to={nextTarget.destinationUrl}
+              title={`Next: ${nextTarget.title}`}
+              className="inline-flex items-center gap-1 border border-[#E7E3D8]/20 bg-[#171218]/75 px-2 py-1.5 text-[#E7E3D8]/80 transition-colors hover:border-[#D97850] hover:text-[#D97850]"
+            >
+              <span className="hidden md:inline">Next</span>
+              <ArrowRight className="h-3 w-3" />
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -144,12 +177,36 @@ export function DestinationPage() {
         </svg>
 
         {isCore ? (
-          <AboutClubView />
+          <div>
+            <AboutClubView />
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#D97850]/25 pt-6 sm:pl-6">
+              <Link
+                to={prevTarget.destinationUrl}
+                className="group inline-flex items-center gap-2 border border-[#E7E3D8]/20 bg-[#171218]/75 px-3 py-2 text-xs text-[#E7E3D8]/85 transition-colors hover:border-[#D97850] hover:text-[#D97850]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
+                <span>{prevTarget.title}</span>
+              </Link>
+              <Link
+                to="/"
+                className="text-[10px] tracking-[0.18em] text-[#E7E3D8]/65 uppercase hover:text-[#D97850]"
+              >
+                Back to Circuit Map
+              </Link>
+              <Link
+                to={nextTarget.destinationUrl}
+                className="group inline-flex items-center gap-2 border border-[#D97850]/50 bg-[#26151D]/80 px-3 py-2 text-xs text-[#E7E3D8] transition-colors hover:border-[#D97850] hover:bg-[#D97850] hover:text-[#171218]"
+              >
+                <span>{nextTarget.title}</span>
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </div>
         ) : (
           panel && (
             <div className="grid grid-cols-1 gap-10 sm:pl-6 lg:grid-cols-12 lg:gap-12">
-              {/* Left Column: Panel Artwork Plate + Live Trace Preview */}
-              <div className="relative lg:col-span-5">
+              {/* Left Column: Sticky Panel Plate + Trace Preview + Quick Actions */}
+              <div className="relative lg:sticky lg:top-20 lg:col-span-5 lg:self-start">
                 <svg
                   viewBox="0 0 48 24"
                   className="pointer-events-none absolute top-10 -left-8 hidden h-6 w-8 sm:block"
@@ -239,6 +296,25 @@ export function DestinationPage() {
                       SECTION
                     </text>
                   </svg>
+                </div>
+
+                {/* Sticky Quick Controls inside Left Column */}
+                <div className="mt-4 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                    className="inline-flex cursor-pointer items-center gap-1.5 border border-[#E7E3D8]/20 bg-[#171218]/75 px-3 py-1.5 text-[10px] tracking-[0.16em] text-[#E7E3D8]/80 uppercase transition-colors hover:border-[#D97850] hover:text-[#D97850]"
+                  >
+                    <ArrowUp className="h-3 w-3 text-[#D97850]" />
+                    <span>Top</span>
+                  </button>
+                  <Link
+                    to="/"
+                    className="inline-flex items-center gap-1.5 border border-[#D97850]/45 bg-[#26151D]/70 px-3 py-1.5 text-[10px] tracking-[0.16em] text-[#E7E3D8] uppercase transition-colors hover:bg-[#D97850] hover:text-[#171218]"
+                  >
+                    <ArrowLeft className="h-3 w-3" />
+                    <span>Full Circuit Map</span>
+                  </Link>
                 </div>
               </div>
 
@@ -340,17 +416,23 @@ export function DestinationPage() {
                 {/* Prev / Next Section Navigation */}
                 <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#D97850]/25 pt-6">
                   <Link
-                    to={prevPanel.destinationUrl}
-                    className="group inline-flex items-center gap-2 text-xs text-[#E7E3D8]/75 transition-colors hover:text-[#D97850]"
+                    to={prevTarget.destinationUrl}
+                    className="group inline-flex items-center gap-2 border border-[#E7E3D8]/20 bg-[#171218]/75 px-3 py-2 text-xs text-[#E7E3D8]/85 transition-colors hover:border-[#D97850] hover:text-[#D97850]"
                   >
                     <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
-                    <span>{prevPanel.title}</span>
+                    <span>{prevTarget.title}</span>
                   </Link>
                   <Link
-                    to={nextPanel.destinationUrl}
-                    className="group inline-flex items-center gap-2 text-xs text-[#E7E3D8]/75 transition-colors hover:text-[#D97850]"
+                    to="/"
+                    className="text-[10px] tracking-[0.18em] text-[#E7E3D8]/65 uppercase hover:text-[#D97850]"
                   >
-                    <span>{nextPanel.title}</span>
+                    Circuit Map
+                  </Link>
+                  <Link
+                    to={nextTarget.destinationUrl}
+                    className="group inline-flex items-center gap-2 border border-[#D97850]/50 bg-[#26151D]/80 px-3 py-2 text-xs text-[#E7E3D8] transition-colors hover:border-[#D97850] hover:bg-[#D97850] hover:text-[#171218]"
+                  >
+                    <span>{nextTarget.title}</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>

@@ -1,7 +1,10 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import type { VisualPanelConfig } from '../data/circuitConfig';
-import { CANVAS_VIEWBOX } from '../data/circuitConfig';
+import {
+  CANVAS_VIEWBOX,
+  getShortPanelLabel,
+  type VisualPanelConfig,
+} from '../data/circuitConfig';
 import { PanelArtwork } from './PanelArtwork';
 
 interface VisualPanelProps {
@@ -37,6 +40,10 @@ export function VisualPanel({
           : 'border border-[#E7E3D8]/20';
 
   const isBright = isHovered || isSelected || isConnectedToHovered;
+  const shortNum = panel.code.match(/\d{2}/)?.[0] ?? '';
+  const shortTitle = getShortPanelLabel(panel.slug, panel.title);
+  const alignRightEdge = position.x > 640;
+  const openTooltipAbove = position.y > 1060;
 
   return (
     <motion.div
@@ -138,12 +145,38 @@ export function VisualPanel({
           </div>
         )}
 
+        {/* Persistent always-visible compact node tag so new users recognize every branch */}
+        <div
+          className={`pointer-events-none absolute -bottom-2.5 z-30 flex items-center gap-1 whitespace-nowrap rounded-[3px] border px-1.5 py-0.5 text-[clamp(7.5px,0.68vw,9px)] tracking-[0.1em] uppercase backdrop-blur-sm transition-all duration-200 ${
+            alignRightEdge ? 'right-0' : 'left-0'
+          } ${
+            isHovered || isSelected
+              ? 'border-[#D97850] bg-[#26151D]/96 text-[#E7E3D8] shadow-[0_0_12px_rgba(217,120,80,0.45)]'
+              : 'border-[#D97850]/55 bg-[#141116]/92 text-[#E7E3D8]/92 shadow-[0_4px_10px_rgba(0,0,0,0.55)]'
+          }`}
+        >
+          <span
+            className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+              isHovered || isSelected ? 'bg-[#E7E3D8]' : 'bg-[#D97850]'
+            }`}
+          />
+          <span className="font-medium">
+            {shortNum ? `${shortNum} · ` : ''}
+            {shortTitle}
+          </span>
+          {panel.destinationType === 'external' ? (
+            <ArrowUpRight className="h-2.5 w-2.5 shrink-0 text-[#D97850]" />
+          ) : (
+            <span className="shrink-0 text-[#D97850]/90">›</span>
+          )}
+        </div>
+
         {/* Hover Title & Telemetry Callout */}
         <div
-          className={`pointer-events-none absolute z-40 min-w-[185px] max-w-[235px] border border-[#D97850]/65 bg-[#171218]/96 px-2.5 py-2 backdrop-blur-sm transition-all duration-200 ${
-            position.x > 640 ? 'right-0' : 'left-0'
+          className={`pointer-events-none absolute z-40 min-w-[195px] max-w-[245px] border border-[#D97850]/70 bg-[#171218]/96 px-2.5 py-2 shadow-[0_14px_34px_rgba(0,0,0,0.75)] backdrop-blur-sm transition-all duration-200 ${
+            alignRightEdge ? 'right-0' : 'left-0'
           } ${
-            position.y > 1100 ? 'bottom-[calc(100%+8px)]' : 'top-[calc(100%+8px)]'
+            openTooltipAbove ? 'bottom-[calc(100%+8px)]' : 'top-[calc(100%+18px)]'
           } ${
             isHovered || isSelected
               ? 'translate-y-0 opacity-100'
@@ -157,13 +190,13 @@ export function VisualPanel({
                 EXT <ArrowUpRight className="h-2.5 w-2.5" />
               </span>
             ) : (
-              <span className="text-[#E7E3D8]/60">NODE</span>
+              <span className="text-[#E7E3D8]/75">OPEN SECTION →</span>
             )}
           </div>
           <div className="mt-0.5 font-sans text-xs font-medium tracking-wide text-[#E7E3D8]">
             {panel.title}
           </div>
-          <div className="mt-0.5 text-[10px] leading-snug text-[#E7E3D8]/70">
+          <div className="mt-0.5 text-[10px] leading-snug text-[#E7E3D8]/75">
             {panel.shortDescription}
           </div>
         </div>

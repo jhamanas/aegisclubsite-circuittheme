@@ -83,11 +83,15 @@ export function MainCanvas() {
       </div>
 
       {/* DESKTOP / TABLET: Full Reference Poster Stage */}
-      <div className="relative z-10 hidden min-h-screen w-full items-center justify-center md:flex">
+      <div
+        className={`relative z-10 hidden min-h-screen w-full items-center justify-center md:flex ${
+          fitViewport ? 'pt-12 pb-16' : 'pb-16'
+        }`}
+      >
         <div
           className={`relative mx-auto transition-all duration-500 ${
             fitViewport
-              ? 'h-[97vh] w-auto aspect-[1000/1360]'
+              ? 'h-[calc(100vh-116px)] w-auto aspect-[1000/1360]'
               : 'w-[min(94vw,980px)] aspect-[1000/1360]'
           }`}
         >

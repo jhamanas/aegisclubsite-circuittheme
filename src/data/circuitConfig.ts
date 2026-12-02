@@ -312,6 +312,25 @@ export const CIRCUIT_PATHS: CircuitPathConfig[] = [
   },
 ];
 
+export const SHORT_PANEL_LABELS: Record<string, string> = {
+  members: 'Members',
+  teams: 'Squads',
+  events: 'Events',
+  gallery: 'Gallery',
+  achievements: 'Awards',
+  sandbox: 'SANDBOX',
+  glitchcraft: 'GlitchCraft',
+  location: 'Location',
+  founders: 'Founders',
+  faculty: 'Faculty',
+  'ctf-challenges': 'CTFs',
+  contact: 'Contact',
+};
+
+export function getShortPanelLabel(slug: string, fallback: string): string {
+  return SHORT_PANEL_LABELS[slug] ?? fallback;
+}
+
 /**
  * Centralized AEGIS Cyber Security Club destination panels.
  */
