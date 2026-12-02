@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Compass, Cpu, Maximize2, Minimize2, Search, X } from 'lucide-react';
+import { ArrowUpRight, Compass, Cpu, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { getShortPanelLabel, VISUAL_PANELS, type VisualPanelConfig } from '../data/circuitConfig';
 import { AegisBrandBadge } from './AegisBrandBadge';
@@ -7,8 +7,6 @@ import { AegisBrandBadge } from './AegisBrandBadge';
 interface NavigationOverlayProps {
   activePanel: VisualPanelConfig | null;
   chipHovered: boolean;
-  fitViewport?: boolean;
-  onToggleFitViewport?: () => void;
   onHighlightPanel?: (id: string | null) => void;
   onSelectPanel: (panel: VisualPanelConfig) => void;
   onSelectChip: () => void;
@@ -35,8 +33,6 @@ const QUICK_DOCK_SLUGS = [
 export function NavigationOverlay({
   activePanel,
   chipHovered,
-  fitViewport = false,
-  onToggleFitViewport,
   onHighlightPanel,
   onSelectPanel,
   onSelectChip,
@@ -110,27 +106,6 @@ export function NavigationOverlay({
       {/* Top-right technical controls & bus telemetry */}
       <div className="absolute top-3 right-3 z-40 flex flex-col items-end gap-1.5 md:fixed">
         <div className="flex items-center gap-1.5">
-          {onToggleFitViewport && (
-            <button
-              type="button"
-              onClick={onToggleFitViewport}
-              title={fitViewport ? 'Switch to scrollable poster scale' : 'Fit entire poster inside screen'}
-              className="hidden cursor-pointer items-center gap-1.5 border border-ink/25 bg-obsidian/88 px-2.5 py-1.5 text-[10px] tracking-[0.16em] text-ink/88 uppercase backdrop-blur-md transition-colors hover:border-copper/75 hover:text-ink md:flex"
-            >
-              {fitViewport ? (
-                <>
-                  <Maximize2 className="h-3 w-3 text-copper" />
-                  <span>Full Scale</span>
-                </>
-              ) : (
-                <>
-                  <Minimize2 className="h-3 w-3 text-copper" />
-                  <span>Fit Poster</span>
-                </>
-              )}
-            </button>
-          )}
-
           <button
             type="button"
             onClick={() => setDirectoryOpen((v) => !v)}
