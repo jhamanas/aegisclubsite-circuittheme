@@ -4,6 +4,8 @@ import { assetUrl } from '../utils/assetUrl';
 interface HandArtworkProps {
   /** Slightly intensifies copper highlight when central chip is active */
   chipActive?: boolean;
+  /** True during the brief hand flick-lift animation when flipping open the chip */
+  isFlipping?: boolean;
   skipIntro?: boolean;
 }
 
@@ -12,7 +14,11 @@ interface HandArtworkProps {
  * the curled fingertips rest gracefully along the top edge of the central
  * microchip without obscuring the internal silicon die.
  */
-export function HandArtwork({ chipActive = false, skipIntro = false }: HandArtworkProps) {
+export function HandArtwork({
+  chipActive = false,
+  isFlipping = false,
+  skipIntro = false,
+}: HandArtworkProps) {
   return (
     <motion.div
       initial={skipIntro ? false : { opacity: 0, y: -14 }}
@@ -32,19 +38,37 @@ export function HandArtwork({ chipActive = false, skipIntro = false }: HandArtwo
       aria-hidden="true"
     >
       <motion.div
-        animate={{
-          y: [0, 2.5, 0],
-        }}
-        transition={{
-          duration: 9,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
+        animate={
+          isFlipping
+            ? {
+                y: [0, -22, -6, 0],
+                rotate: [0, -3.5, 0.8, 0],
+                scale: [1, 1.03, 1],
+              }
+            : {
+                y: [0, 2.5, 0],
+                rotate: 0,
+                scale: 1,
+              }
+        }
+        transition={
+          isFlipping
+            ? {
+                duration: 0.72,
+                ease: [0.22, 1, 0.36, 1],
+              }
+            : {
+                duration: 9,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }
+        }
+        style={{ transformOrigin: '18% 18%' }}
         className="relative h-full w-full"
       >
         <img
           src={assetUrl('/assets/hand-risograph.png')}
-          alt="Illustration of human hand reaching toward central silicon microchip"
+          alt="Illustration of human hand holding central silicon microchip"
           className="h-full w-full object-contain object-left-top transition-[filter] duration-500"
           style={{
             filter: chipActive
@@ -62,7 +86,7 @@ export function HandArtwork({ chipActive = false, skipIntro = false }: HandArtwo
             height: '16%',
             background:
               'radial-gradient(ellipse at center, color-mix(in srgb, var(--palette-accent) 26%, transparent) 0%, transparent 70%)',
-            opacity: chipActive ? 0.95 : 0.45,
+            opacity: chipActive || isFlipping ? 0.95 : 0.45,
           }}
         />
       </motion.div>

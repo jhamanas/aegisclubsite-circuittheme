@@ -22,12 +22,14 @@ import {
 } from './ClubSectionViews';
 import { PanelArtwork } from './PanelArtwork';
 import { SubBranchConduit } from './SubBranchConduit';
+import { markCanvasUnfurled } from '../utils/unfurlState';
 
 export function DestinationPage() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
 
   useEffect(() => {
+    markCanvasUnfurled();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [slug]);
 

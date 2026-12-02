@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   CANVAS_VIEWBOX,
@@ -7,6 +7,7 @@ import {
   VISUAL_PANELS,
   type VisualPanelConfig,
 } from '../data/circuitConfig';
+import { isCanvasUnfurled, markCanvasUnfurled } from '../utils/unfurlState';
 import { CentralChip } from './CentralChip';
 import { CircuitPath } from './CircuitPath';
 import { DecorativeElement } from './DecorativeElement';
@@ -14,21 +15,18 @@ import { FloatingDot } from './FloatingDot';
 import { HandArtwork } from './HandArtwork';
 import { MobileCircuitView } from './MobileCircuitView';
 import { NavigationOverlay } from './NavigationOverlay';
+import { PaletteSwitcher } from './PaletteSwitcher';
 import { VisualPanel } from './VisualPanel';
-
-let hasPlayedInitialIntro = false;
 
 export function MainCanvas() {
   const navigate = useNavigate();
-  const [skipIntro] = useState(() => hasPlayedInitialIntro);
+  const [skipIntro] = useState(() => isCanvasUnfurled());
+  const [isUnfurled, setIsUnfurled] = useState(() => isCanvasUnfurled());
+  const [isFlipping, setIsFlipping] = useState(false);
   const [hoveredPanelId, setHoveredPanelId] = useState<string | null>(null);
   const [selectedPanelId, setSelectedPanelId] = useState<string | null>(null);
   const [chipHovered, setChipHovered] = useState(false);
   const [fitViewport, setFitViewport] = useState(false);
-
-  useEffect(() => {
-    hasPlayedInitialIntro = true;
-  }, []);
 
   const activePanelId = selectedPanelId ?? hoveredPanelId;
 
@@ -62,11 +60,26 @@ export function MainCanvas() {
   );
 
   const handleSelectChip = useCallback(() => {
+    if (!isUnfurled) {
+      if (isFlipping) return;
+      setIsFlipping(true);
+      markCanvasUnfurled();
+
+      window.setTimeout(() => {
+        setIsUnfurled(true);
+      }, 360);
+
+      window.setTimeout(() => {
+        setIsFlipping(false);
+      }, 780);
+      return;
+    }
+
     setChipHovered(true);
     window.setTimeout(() => {
       navigate('/node/core-processor');
     }, 220);
-  }, [navigate]);
+  }, [isFlipping, isUnfurled, navigate]);
 
   return (
     <main className="poster-atmosphere relative min-h-screen w-full overflow-x-hidden">
@@ -75,74 +88,88 @@ export function MainCanvas() {
       <div className="film-grain-layer fixed inset-0 z-30" />
       <div className="poster-vignette fixed inset-0 z-30" />
 
-      {/* Subtle ambient peripheral dots for wide desktop viewports */}
-      <div className="pointer-events-none fixed inset-0 hidden overflow-hidden lg:block" aria-hidden="true">
-        <span className="absolute top-[16%] left-[5%] h-2 w-2 rounded-full bg-copper/35" />
-        <span className="absolute top-[42%] right-[4%] h-2.5 w-2.5 rounded-full bg-ink/20" />
-        <span className="absolute bottom-[18%] left-[4%] h-1.5 w-1.5 rounded-full bg-ink/25" />
-      </div>
+      {/* Subtle ambient peripheral dots for wide desktop viewports (only after unfurl) */}
+      {isUnfurled && (
+        <div
+          className="pointer-events-none fixed inset-0 hidden overflow-hidden lg:block"
+          aria-hidden="true"
+        >
+          <span className="absolute top-[16%] left-[5%] h-2 w-2 rounded-full bg-copper/35" />
+          <span className="absolute top-[42%] right-[4%] h-2.5 w-2.5 rounded-full bg-ink/20" />
+          <span className="absolute bottom-[18%] left-[4%] h-1.5 w-1.5 rounded-full bg-ink/25" />
+        </div>
+      )}
 
-      {/* DESKTOP / TABLET: Full Reference Poster Stage */}
+      {/* DESKTOP / TABLET: Reference Poster Stage */}
       <div
-        className={`relative z-10 hidden min-h-screen w-full items-center justify-center md:flex ${
-          fitViewport ? 'pt-12 pb-16' : 'pb-16'
+        className={`relative z-10 hidden w-full justify-center md:flex ${
+          !isUnfurled
+            ? 'h-screen items-start overflow-hidden'
+            : fitViewport
+              ? 'min-h-screen items-center pt-12 pb-16'
+              : 'min-h-screen items-center pb-16'
         }`}
       >
         <div
           className={`relative mx-auto transition-all duration-500 ${
-            fitViewport
-              ? 'h-[calc(100vh-116px)] w-auto aspect-[1000/1360]'
-              : 'w-[min(94vw,980px)] aspect-[1000/1360]'
+            isUnfurled && fitViewport
+              ? 'aspect-[1000/1360] h-[calc(100vh-116px)] w-auto'
+              : 'aspect-[1000/1360] w-[min(94vw,980px)]'
           }`}
         >
           {/* SVG Layer: Floating Dots, Decorative Vectors, and Copper Circuit Pathways */}
-          <svg
-            viewBox={`0 0 ${CANVAS_VIEWBOX.width} ${CANVAS_VIEWBOX.height}`}
-            className="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible"
-            aria-hidden="true"
-          >
-            <g>
-              {FLOATING_DOTS.map((dot, idx) => (
-                <FloatingDot key={dot.id} dot={dot} index={idx} />
-              ))}
-            </g>
+          {isUnfurled && (
+            <svg
+              viewBox={`0 0 ${CANVAS_VIEWBOX.width} ${CANVAS_VIEWBOX.height}`}
+              className="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible"
+              aria-hidden="true"
+            >
+              <g>
+                {FLOATING_DOTS.map((dot, idx) => (
+                  <FloatingDot key={dot.id} dot={dot} index={idx} />
+                ))}
+              </g>
 
-            <g>
-              {CIRCUIT_PATHS.map((path) => {
-                const isHighlighted = activePathIdSet.has(path.id);
-                const isDimmed =
-                  (activePanelId !== null || chipHovered) && !isHighlighted;
-                const isClickedFlash =
-                  selectedPanelId !== null &&
-                  (VISUAL_PANELS.find((p) => p.id === selectedPanelId)?.associatedPathIds.includes(
-                    path.id
-                  ) ??
-                    false);
+              <g>
+                {CIRCUIT_PATHS.map((path) => {
+                  const isHighlighted = activePathIdSet.has(path.id);
+                  const isDimmed =
+                    (activePanelId !== null || chipHovered) && !isHighlighted;
+                  const isClickedFlash =
+                    selectedPanelId !== null &&
+                    (VISUAL_PANELS.find((p) => p.id === selectedPanelId)?.associatedPathIds.includes(
+                      path.id
+                    ) ??
+                      false);
 
-                return (
-                  <CircuitPath
-                    key={path.id}
-                    path={path}
-                    isHighlighted={isHighlighted}
-                    isDimmed={isDimmed}
-                    isClickedFlash={isClickedFlash}
-                    skipIntro={skipIntro}
-                  />
-                );
-              })}
-            </g>
+                  return (
+                    <CircuitPath
+                      key={path.id}
+                      path={path}
+                      isHighlighted={isHighlighted}
+                      isDimmed={isDimmed}
+                      isClickedFlash={isClickedFlash}
+                      skipIntro={skipIntro}
+                    />
+                  );
+                })}
+              </g>
 
-            <DecorativeElement />
-          </svg>
+              <DecorativeElement />
+            </svg>
+          )}
 
-          {/* Risograph Human Hand reaching onto the top edge of the chip */}
+          {/* Risograph Human Hand holding/flipping the top edge of the chip */}
           <HandArtwork
             chipActive={chipHovered || activePanelId !== null}
+            isFlipping={isFlipping}
             skipIntro={skipIntro}
           />
 
-          {/* Central Microchip Anchor */}
+          {/* Central Microchip Anchor (Sealed Front -> 3D Flip -> Unfurled Die) */}
           <CentralChip
+            isUnfurled={isUnfurled}
+            isFlipping={isFlipping}
             isHovered={chipHovered}
             hasActivePanel={activePanelId !== null}
             skipIntro={skipIntro}
@@ -150,50 +177,58 @@ export function MainCanvas() {
             onClick={handleSelectChip}
           />
 
-          {/* Asymmetrical Connected Visual Panels */}
-          {VISUAL_PANELS.map((panel, index) => {
-            const isHovered = hoveredPanelId === panel.id;
-            const isSelected = selectedPanelId === panel.id;
-            const isConnectedToHovered =
-              activePanel !== null &&
-              activePanel.id !== panel.id &&
-              panel.associatedPathIds.some((pid) => activePathIdSet.has(pid));
+          {/* Asymmetrical Connected Visual Panels (unfurled after first chip click) */}
+          {isUnfurled &&
+            VISUAL_PANELS.map((panel, index) => {
+              const isHovered = hoveredPanelId === panel.id;
+              const isSelected = selectedPanelId === panel.id;
+              const isConnectedToHovered =
+                activePanel !== null &&
+                activePanel.id !== panel.id &&
+                panel.associatedPathIds.some((pid) => activePathIdSet.has(pid));
 
-            return (
-              <VisualPanel
-                key={panel.id}
-                panel={panel}
-                index={index}
-                isHovered={isHovered}
-                isConnectedToHovered={isConnectedToHovered}
-                isSelected={isSelected}
-                skipIntro={skipIntro}
-                onHover={setHoveredPanelId}
-                onSelect={handleSelectPanel}
-              />
-            );
-          })}
+              return (
+                <VisualPanel
+                  key={panel.id}
+                  panel={panel}
+                  index={index}
+                  isHovered={isHovered}
+                  isConnectedToHovered={isConnectedToHovered}
+                  isSelected={isSelected}
+                  skipIntro={skipIntro}
+                  onHover={setHoveredPanelId}
+                  onSelect={handleSelectPanel}
+                />
+              );
+            })}
         </div>
       </div>
 
       {/* MOBILE: Adapted Vertical Circuit Flow */}
       <MobileCircuitView
+        isUnfurled={isUnfurled}
+        isFlipping={isFlipping}
         selectedPanelId={selectedPanelId}
         skipIntro={skipIntro}
         onSelectPanel={handleSelectPanel}
         onSelectChip={handleSelectChip}
       />
 
-      {/* Minimal non-intrusive navigation HUD */}
-      <NavigationOverlay
-        activePanel={activePanel}
-        chipHovered={chipHovered}
-        fitViewport={fitViewport}
-        onToggleFitViewport={() => setFitViewport((v) => !v)}
-        onHighlightPanel={setHoveredPanelId}
-        onSelectPanel={handleSelectPanel}
-        onSelectChip={handleSelectChip}
-      />
+      {/* Navigation HUD & Palette Switcher appear smoothly once the chip flips open */}
+      {isUnfurled && (
+        <>
+          <NavigationOverlay
+            activePanel={activePanel}
+            chipHovered={chipHovered}
+            fitViewport={fitViewport}
+            onToggleFitViewport={() => setFitViewport((v) => !v)}
+            onHighlightPanel={setHoveredPanelId}
+            onSelectPanel={handleSelectPanel}
+            onSelectChip={handleSelectChip}
+          />
+          <PaletteSwitcher />
+        </>
+      )}
     </main>
   );
 }
