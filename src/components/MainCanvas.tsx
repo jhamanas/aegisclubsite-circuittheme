@@ -24,6 +24,7 @@ export function MainCanvas() {
   const [hoveredPanelId, setHoveredPanelId] = useState<string | null>(null);
   const [selectedPanelId, setSelectedPanelId] = useState<string | null>(null);
   const [chipHovered, setChipHovered] = useState(false);
+  const [fitViewport, setFitViewport] = useState(false);
 
   useEffect(() => {
     hasPlayedInitialIntro = true;
@@ -81,9 +82,19 @@ export function MainCanvas() {
         <span className="absolute bottom-[18%] left-[4%] h-1.5 w-1.5 rounded-full bg-ink/25" />
       </div>
 
-      {/* DESKTOP / TABLET: Single-Screen Circuit Stage */}
-      <div className="relative z-10 hidden h-screen w-full items-center justify-center overflow-hidden pt-12 pb-16 md:flex">
-        <div className="relative mx-auto aspect-[1000/1360] h-[calc(100vh-116px)] max-h-[960px] w-auto max-w-[92vw]">
+      {/* DESKTOP / TABLET: Full Reference Poster Stage */}
+      <div
+        className={`relative z-10 hidden min-h-screen w-full items-center justify-center md:flex ${
+          fitViewport ? 'pt-12 pb-16' : 'pb-16'
+        }`}
+      >
+        <div
+          className={`relative mx-auto transition-all duration-500 ${
+            fitViewport
+              ? 'h-[calc(100vh-116px)] w-auto aspect-[1000/1360]'
+              : 'w-[min(94vw,980px)] aspect-[1000/1360]'
+          }`}
+        >
           {/* SVG Layer: Floating Dots, Decorative Vectors, and Copper Circuit Pathways */}
           <svg
             viewBox={`0 0 ${CANVAS_VIEWBOX.width} ${CANVAS_VIEWBOX.height}`}
@@ -177,6 +188,8 @@ export function MainCanvas() {
       <NavigationOverlay
         activePanel={activePanel}
         chipHovered={chipHovered}
+        fitViewport={fitViewport}
+        onToggleFitViewport={() => setFitViewport((v) => !v)}
         onHighlightPanel={setHoveredPanelId}
         onSelectPanel={handleSelectPanel}
         onSelectChip={handleSelectChip}
