@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { CENTRAL_CHIP_BOUNDS, VISUAL_PANELS, type VisualPanelConfig } from '../data/circuitConfig';
 import { assetUrl } from '../utils/assetUrl';
+import { SealedChipFace } from './CentralChip';
 import { MobileRowDecoration } from './MobileDecorations';
 import { PanelArtwork } from './PanelArtwork';
 
@@ -203,32 +204,7 @@ export function MobileCircuitView({
                   'radial-gradient(circle at 60% 42%, color-mix(in srgb, var(--palette-muted) 22%, transparent) 0%, color-mix(in srgb, var(--palette-surface-alt) 94%, transparent) 44%, var(--palette-surface) 84%)',
               }}
             >
-              <svg viewBox="0 0 325 290" className="h-full w-full" fill="none">
-                <path d="M 36 46 L 36 26 L 56 26" stroke="var(--palette-accent)" strokeWidth="2.2" />
-                <path d="M 269 26 L 289 26 L 289 46" stroke="var(--palette-accent)" strokeWidth="2.2" />
-                <path d="M 36 202 L 36 222 L 56 222" stroke="var(--palette-accent)" strokeWidth="2.2" />
-                <path d="M 269 222 L 289 222 L 289 202" stroke="var(--palette-accent)" strokeWidth="2.2" />
-                <circle
-                  cx="162.5"
-                  cy="118"
-                  r="48"
-                  fill="color-mix(in srgb, var(--palette-surface) 92%, transparent)"
-                  stroke="var(--palette-accent)"
-                  strokeWidth="2"
-                  opacity="0.88"
-                />
-                <path
-                  d="M 162.5 86 L 185 140 L 173 140 L 168 128 L 157 128 L 152 140 L 140 140 Z M 162.5 103 L 159 117 L 166 117 Z"
-                  fill="var(--palette-ink)"
-                />
-              </svg>
-              <div className="pointer-events-none absolute right-2 bottom-1.5 left-2 flex items-center justify-between rounded-[3px] border border-copper/65 bg-obsidian/92 px-2 py-0.5 text-[8.5px] tracking-[0.12em] text-ink uppercase">
-                <span className="flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-copper" />
-                  <span>Tap to Unfurl</span>
-                </span>
-                <span className="text-copper">Flip ›</span>
-              </div>
+              <SealedChipFace promptLabel="Tap to Unfurl" compact />
             </div>
 
             {/* Back Revealed PCB Die */}

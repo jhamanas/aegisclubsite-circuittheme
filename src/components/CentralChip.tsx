@@ -1,5 +1,92 @@
 import { motion } from 'framer-motion';
 import { CENTRAL_CHIP_BOUNDS } from '../data/circuitConfig';
+import { assetUrl } from '../utils/assetUrl';
+
+interface SealedChipFaceProps {
+  promptLabel: string;
+  compact?: boolean;
+}
+
+/**
+ * Shared sealed microchip front casing displaying copper pin notches,
+ * chamfered brackets, and the official AEGIS logo plate before first flip.
+ */
+export function SealedChipFace({ promptLabel, compact = false }: SealedChipFaceProps) {
+  return (
+    <>
+      {/* Fine halftone dot grid */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-35"
+        style={{
+          backgroundImage:
+            'radial-gradient(color-mix(in srgb, var(--palette-ink) 14%, transparent) 0.7px, transparent 0.7px)',
+          backgroundSize: '4px 4px',
+        }}
+      />
+
+      {/* Outer PCB pin notches & chamfered copper brackets */}
+      <svg viewBox="0 0 325 290" className="h-full w-full" fill="none" aria-hidden="true">
+        <g stroke="var(--palette-accent)" strokeWidth={compact ? '1.6' : '1.2'} opacity="0.58">
+          {[75, 110, 145, 180, 215, 250].map((px) => (
+            <g key={px}>
+              <line x1={px} y1={12} x2={px} y2={24} />
+              <line x1={px} y1={222} x2={px} y2={234} />
+            </g>
+          ))}
+          {[58, 96, 134, 172].map((py) => (
+            <g key={py}>
+              <line x1={12} y1={py} x2={24} y2={py} />
+              <line x1={301} y1={py} x2={313} y2={py} />
+            </g>
+          ))}
+        </g>
+
+        <path d="M 36 48 L 36 28 L 56 28" stroke="var(--palette-accent)" strokeWidth={compact ? '2.2' : '1.8'} />
+        <path d="M 269 28 L 289 28 L 289 48" stroke="var(--palette-accent)" strokeWidth={compact ? '2.2' : '1.8'} />
+        <path d="M 36 196 L 36 216 L 56 216" stroke="var(--palette-accent)" strokeWidth={compact ? '2.2' : '1.8'} />
+        <path d="M 269 216 L 289 216 L 289 196" stroke="var(--palette-accent)" strokeWidth={compact ? '2.2' : '1.8'} />
+
+        {/* Subtle connecting trace stubs running into the central logo medallion */}
+        <line x1="36" y1="122" x2="72" y2="122" stroke="var(--palette-accent)" strokeWidth="1.2" opacity="0.48" />
+        <line x1="253" y1="122" x2="289" y2="122" stroke="var(--palette-accent)" strokeWidth="1.2" opacity="0.48" />
+      </svg>
+
+      {/* Official AEGIS Logo inlaid cleanly in the center of the locked chip */}
+      <div className="pointer-events-none absolute inset-x-0 top-[42%] flex -translate-y-1/2 items-center justify-center px-5">
+        <div
+          className={`flex items-center justify-center rounded-[6px] border border-copper/75 bg-[#F6F5F0] shadow-[0_0_24px_color-mix(in_srgb,var(--palette-accent)_32%,transparent),0_8px_20px_rgba(0,0,0,0.65)] ${
+            compact ? 'px-3 py-1.5' : 'px-4 py-2.5'
+          }`}
+        >
+          <img
+            src={assetUrl('/assets/club/aegis-logo.svg')}
+            alt="AEGIS Official Logo"
+            className={compact ? 'h-8 w-auto object-contain' : 'h-11 w-auto object-contain sm:h-12'}
+          />
+        </div>
+      </div>
+
+      {/* Click / Tap Prompt Pill */}
+      <div
+        className={`pointer-events-none absolute right-2 left-2 flex items-center justify-between gap-1.5 rounded-[4px] border border-copper/65 bg-obsidian/92 uppercase shadow-[0_0_16px_color-mix(in_srgb,var(--palette-accent)_30%,transparent)] ${
+          compact
+            ? 'bottom-1.5 px-2 py-0.5 text-[8.5px] tracking-[0.12em] text-ink'
+            : 'bottom-2.5 px-2.5 py-1.5 text-[clamp(7.5px,0.75vw,9.5px)] tracking-[0.14em] text-ink'
+        }`}
+      >
+        <span className="flex items-center gap-1.5 whitespace-nowrap">
+          <span
+            className={`shrink-0 animate-pulse rounded-full bg-copper shadow-[0_0_8px_var(--palette-accent)] ${
+              compact ? 'h-1.5 w-1.5' : 'h-2 w-2'
+            }`}
+          />
+          <span className="font-medium">{promptLabel}</span>
+        </span>
+        <span className="shrink-0 whitespace-nowrap text-copper">Flip ›</span>
+      </div>
+    </>
+  );
+}
 
 interface CentralChipProps {
   isUnfurled: boolean;
@@ -156,90 +243,7 @@ export function CentralChip({
               : '0 18px 44px rgba(10, 8, 12, 0.76), inset 0 0 20px color-mix(in srgb, var(--palette-accent) 8%, transparent)',
           }}
         >
-          {/* Fine halftone dot grid */}
-          <div
-            className="pointer-events-none absolute inset-0 opacity-35"
-            style={{
-              backgroundImage:
-                'radial-gradient(color-mix(in srgb, var(--palette-ink) 14%, transparent) 0.7px, transparent 0.7px)',
-              backgroundSize: '4px 4px',
-            }}
-          />
-
-          {/* Sealed Silicon Lid Engraving */}
-          <svg
-            viewBox="0 0 325 290"
-            className="h-full w-full"
-            fill="none"
-            aria-hidden="true"
-          >
-            {/* Outer PCB pin notches */}
-            <g stroke="var(--palette-accent)" strokeWidth="1.2" opacity="0.55">
-              {[75, 110, 145, 180, 215, 250].map((px) => (
-                <g key={px}>
-                  <line x1={px} y1={14} x2={px} y2={26} />
-                  <line x1={px} y1={264} x2={px} y2={276} />
-                </g>
-              ))}
-              {[65, 105, 145, 185, 225].map((py) => (
-                <g key={py}>
-                  <line x1={14} y1={py} x2={26} y2={py} />
-                  <line x1={299} y1={py} x2={311} y2={py} />
-                </g>
-              ))}
-            </g>
-
-            {/* Chamfered copper corner brackets */}
-            <path d="M 36 52 L 36 32 L 56 32" stroke="var(--palette-accent)" strokeWidth="1.8" />
-            <path d="M 269 32 L 289 32 L 289 52" stroke="var(--palette-accent)" strokeWidth="1.8" />
-            <path d="M 36 238 L 36 258 L 56 258" stroke="var(--palette-accent)" strokeWidth="1.8" />
-            <path d="M 269 258 L 289 258 L 289 238" stroke="var(--palette-accent)" strokeWidth="1.8" />
-
-            {/* Subtle etched shield seal in the center */}
-            <motion.circle
-              cx="162.5"
-              cy="132"
-              r="58"
-              stroke="var(--palette-accent)"
-              strokeWidth="1.1"
-              strokeDasharray="6 4"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 36, repeat: Infinity, ease: 'linear' }}
-              style={{ transformOrigin: '162.5px 132px' }}
-              opacity="0.55"
-            />
-            <circle
-              cx="162.5"
-              cy="132"
-              r="44"
-              fill="color-mix(in srgb, var(--palette-surface) 92%, transparent)"
-              stroke="var(--palette-accent)"
-              strokeWidth="1.6"
-              opacity="0.88"
-            />
-            {/* Geometric A-Shield Seal */}
-            <path
-              d="M 162.5 99 L 186 154 L 173.5 154 L 168.5 142 L 156.5 142 L 151.5 154 L 139 154 Z M 162.5 117 L 159 131 L 166 131 Z"
-              fill="var(--palette-ink)"
-              opacity="0.92"
-            />
-            <path
-              d="M 132 114 L 162.5 102 L 193 114 L 193 136 C 193 153 178 164 162.5 170 C 147 164 132 153 132 136 Z"
-              stroke="var(--palette-accent)"
-              strokeWidth="1.5"
-              fill="none"
-              opacity="0.72"
-            />
-          </svg>
-
-          {/* Click Prompt Pill on Front Sealed Face */}
-          <div className="pointer-events-none absolute right-2.5 bottom-2.5 left-2.5 flex items-center justify-between gap-2 rounded-[4px] border border-copper/65 bg-obsidian/92 px-2.5 py-1.5 text-[clamp(7.5px,0.75vw,9.5px)] tracking-[0.14em] text-ink uppercase shadow-[0_0_16px_color-mix(in_srgb,var(--palette-accent)_30%,transparent)]">
-            <span className="flex items-center gap-1.5 whitespace-nowrap">
-              <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-copper shadow-[0_0_8px_var(--palette-accent)]" />
-              <span className="font-medium">Click Chip to Unfurl</span>
-            </span>
-            <span className="shrink-0 whitespace-nowrap text-copper">Flip ›</span>
-          </div>
+          <SealedChipFace promptLabel="Click Chip to Unfurl" />
         </div>
 
         {/* BACK FACE (180deg): Revealed Internal PCB Die & Traces */}
