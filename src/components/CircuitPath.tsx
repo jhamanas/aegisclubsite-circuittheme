@@ -18,13 +18,13 @@ export function CircuitPath({
 }: CircuitPathProps) {
   const baseColor =
     path.variant === 'white'
-      ? '#E7E3D8'
+      ? 'var(--palette-ink)'
       : path.variant === 'muted'
-        ? '#A85B43'
-        : '#D97850';
+        ? 'var(--palette-muted)'
+        : 'var(--palette-accent)';
 
   const activeColor =
-    path.variant === 'white' ? '#FFFFFF' : '#F29A72';
+    path.variant === 'white' ? '#FFFFFF' : 'var(--palette-accent-bright)';
 
   const strokeWidth = path.strokeWidth ?? 1.5;
 
@@ -96,15 +96,15 @@ export function CircuitPath({
             y={pt.y - 3.5}
             width={7}
             height={7}
-            fill="#171218"
-            stroke={isHighlighted ? '#E7E3D8' : baseColor}
+            fill="var(--palette-surface)"
+            stroke={isHighlighted ? 'var(--palette-ink)' : baseColor}
             strokeWidth={1.1}
           />
           <circle
             cx={pt.x}
             cy={pt.y}
             r={1.3}
-            fill={isHighlighted ? '#E7E3D8' : baseColor}
+            fill={isHighlighted ? 'var(--palette-ink)' : baseColor}
           />
         </motion.g>
       ))}
@@ -113,7 +113,7 @@ export function CircuitPath({
       {(path.hasPulse || isHighlighted || isClickedFlash) && (
         <circle
           r={isHighlighted || isClickedFlash ? 3.0 : 2.1}
-          fill={isHighlighted || isClickedFlash ? '#E7E3D8' : '#F3A683'}
+          fill={isHighlighted || isClickedFlash ? 'var(--palette-ink)' : 'var(--palette-accent-bright)'}
           opacity={isDimmed ? 0.18 : isHighlighted || isClickedFlash ? 0.98 : 0.82}
         >
           <animateMotion

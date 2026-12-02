@@ -17,8 +17,8 @@ export function AegisBrandBadge({
   subtitle = 'CYBER SECURITY CLUB · DSCE',
 }: AegisBrandBadgeProps) {
   const inner = (
-    <div className="inline-flex items-center gap-2.5 border border-[#D97850]/55 bg-[#121C18]/90 px-2 py-1.5 backdrop-blur-md transition-colors hover:border-[#D97850]">
-      <div className="flex shrink-0 items-center justify-center rounded-[3px] border border-[#E7E3D8]/70 bg-[#F6F5F0] px-1.5 py-0.5 shadow-sm">
+    <div className="inline-flex items-center gap-2.5 border border-copper/55 bg-obsidian/90 px-2 py-1.5 backdrop-blur-md transition-colors hover:border-copper">
+      <div className="flex shrink-0 items-center justify-center rounded-[3px] border border-ink/70 bg-[#F6F5F0] px-1.5 py-0.5 shadow-sm">
         <img
           src={assetUrl('/assets/club/aegis-logo.svg')}
           alt="AEGIS Cyber Security Club Logo"
@@ -27,10 +27,10 @@ export function AegisBrandBadge({
       </div>
       {!compact && (
         <div className="hidden pr-1 text-left sm:block">
-          <div className="text-[9px] font-medium tracking-[0.2em] text-[#E7E3D8] uppercase">
+          <div className="text-[9px] font-medium tracking-[0.2em] text-ink uppercase">
             AEGIS MATRIX
           </div>
-          <div className="text-[8px] tracking-[0.16em] text-[#D97850] uppercase">
+          <div className="text-[8px] tracking-[0.16em] text-copper uppercase">
             {subtitle}
           </div>
         </div>

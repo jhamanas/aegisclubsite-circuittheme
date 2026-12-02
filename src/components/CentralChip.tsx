@@ -86,7 +86,7 @@ export function CentralChip({
         }
       }}
       aria-label="About the Club — Inspect Central Club Core"
-      className="group absolute z-20 cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-[#D97850]"
+      className="group absolute z-20 cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-copper"
       style={{
         left: `${(x / 1000) * 100}%`,
         top: `${(y / 1360) * 100}%`,
@@ -107,7 +107,7 @@ export function CentralChip({
         className="pointer-events-none absolute -inset-3 rounded-xl"
         style={{
           background:
-            'radial-gradient(circle at 55% 65%, rgba(217, 120, 80, 0.24) 0%, rgba(168, 91, 67, 0.1) 45%, transparent 74%)',
+            'radial-gradient(circle at 55% 65%, color-mix(in srgb, var(--palette-accent) 24%, transparent) 0%, color-mix(in srgb, var(--palette-muted) 10%, transparent) 45%, transparent 74%)',
         }}
       />
 
@@ -116,13 +116,13 @@ export function CentralChip({
         className="relative h-full w-full overflow-hidden rounded-[12px] transition-all duration-300"
         style={{
           background:
-            'radial-gradient(circle at 74% 80%, rgba(168, 91, 67, 0.24) 0%, rgba(38, 21, 29, 0.94) 36%, #171218 76%)',
+            'radial-gradient(circle at 74% 80%, color-mix(in srgb, var(--palette-muted) 24%, transparent) 0%, color-mix(in srgb, var(--palette-surface-alt) 94%, transparent) 36%, #171218 76%)',
           border: illuminated
-            ? '1px solid rgba(217, 120, 80, 0.65)'
-            : '1px solid rgba(217, 120, 80, 0.26)',
+            ? '1px solid color-mix(in srgb, var(--palette-accent) 65%, transparent)'
+            : '1px solid color-mix(in srgb, var(--palette-accent) 26%, transparent)',
           boxShadow: illuminated
-            ? '0 0 28px rgba(217, 120, 80, 0.22), inset 0 0 24px rgba(217, 120, 80, 0.14)'
-            : '0 14px 36px rgba(10, 8, 12, 0.68), inset 0 0 18px rgba(217, 120, 80, 0.06)',
+            ? '0 0 28px color-mix(in srgb, var(--palette-accent) 22%, transparent), inset 0 0 24px color-mix(in srgb, var(--palette-accent) 14%, transparent)'
+            : '0 14px 36px rgba(10, 8, 12, 0.68), inset 0 0 18px color-mix(in srgb, var(--palette-accent) 6%, transparent)',
         }}
       >
         {/* Fine halftone surface texture on chip */}
@@ -130,7 +130,7 @@ export function CentralChip({
           className="pointer-events-none absolute inset-0 opacity-35"
           style={{
             backgroundImage:
-              'radial-gradient(rgba(231, 227, 216, 0.12) 0.6px, transparent 0.6px)',
+              'radial-gradient(color-mix(in srgb, var(--palette-ink) 12%, transparent) 0.6px, transparent 0.6px)',
             backgroundSize: '4px 4px',
           }}
         />
@@ -153,16 +153,16 @@ export function CentralChip({
           </defs>
 
           <radialGradient id="cornerFlare" cx="94%" cy="90%" r="36%">
-            <stop offset="0%" stopColor="#E7E3D8" stopOpacity="0.95" />
-            <stop offset="22%" stopColor="#D97850" stopOpacity="0.72" />
-            <stop offset="100%" stopColor="#D97850" stopOpacity="0" />
+            <stop offset="0%" stopColor="var(--palette-ink)" stopOpacity="0.95" />
+            <stop offset="22%" stopColor="var(--palette-accent)" stopOpacity="0.72" />
+            <stop offset="100%" stopColor="var(--palette-accent)" stopOpacity="0" />
           </radialGradient>
           <rect x={x} y={y} width={width} height={height} fill="url(#cornerFlare)" opacity={0.55} />
 
           {/* Internal processor copper lines */}
           <g
             filter={illuminated ? 'url(#chip-trace-glow)' : undefined}
-            stroke={illuminated ? '#E8926D' : '#D97850'}
+            stroke={illuminated ? 'var(--palette-accent-bright)' : 'var(--palette-accent)'}
             strokeLinecap="round"
             strokeLinejoin="round"
           >
@@ -192,7 +192,7 @@ export function CentralChip({
               cx={pad.x}
               cy={pad.y}
               r={pad.r}
-              fill={illuminated ? '#E7E3D8' : '#D97850'}
+              fill={illuminated ? 'var(--palette-ink)' : 'var(--palette-accent)'}
               initial={skipIntro ? false : { scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 0.95 }}
               transition={{ delay: skipIntro ? 0 : 0.5 + idx * 0.03, duration: 0.3 }}
@@ -206,8 +206,8 @@ export function CentralChip({
             width={56}
             height={56}
             rx={2}
-            fill="#1A1318"
-            stroke={illuminated ? '#E7E3D8' : '#D97850'}
+            fill="var(--palette-surface)"
+            stroke={illuminated ? 'var(--palette-ink)' : 'var(--palette-accent)'}
             strokeWidth={1.9}
             initial={skipIntro ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -218,7 +218,7 @@ export function CentralChip({
             y={514}
             width={36}
             height={36}
-            stroke="#A85B43"
+            stroke="var(--palette-muted)"
             strokeWidth={0.9}
             strokeDasharray="3 2"
             opacity={0.75}
@@ -227,7 +227,7 @@ export function CentralChip({
             cx={502}
             cy={532}
             r={4.2}
-            fill="#D97850"
+            fill="var(--palette-accent)"
             animate={{
               opacity: [0.45, 1, 0.45],
               scale: [0.9, 1.18, 0.9],
@@ -239,7 +239,7 @@ export function CentralChip({
           <g transform="translate(648, 662)">
             <motion.path
               d="M 0 -17 L 2.2 -2.2 L 17 0 L 2.2 2.2 L 0 17 L -2.2 2.2 L -17 0 L -2.2 -2.2 Z"
-              fill="#E7E3D8"
+              fill="var(--palette-ink)"
               animate={{
                 opacity: illuminated ? [0.8, 1, 0.8] : [0.55, 0.82, 0.55],
                 scale: illuminated ? 1.16 : 1,
@@ -253,15 +253,15 @@ export function CentralChip({
         <div
           className={`pointer-events-none absolute right-2 bottom-2 left-2 flex items-center justify-between gap-1.5 rounded-[4px] border px-2 py-1 text-[clamp(7.5px,0.7vw,9px)] tracking-[0.12em] uppercase backdrop-blur-sm transition-all duration-300 ${
             isHovered
-              ? 'border-[#D97850] bg-[#26151D]/95 text-[#E7E3D8] shadow-[0_0_14px_rgba(217,120,80,0.45)]'
-              : 'border-[#D97850]/45 bg-[#171218]/88 text-[#E7E3D8]/92'
+              ? 'border-copper bg-plum/95 text-ink shadow-[0_0_14px_color-mix(in srgb, var(--palette-accent) 45%, transparent)]'
+              : 'border-copper/45 bg-obsidian/88 text-ink/92'
           }`}
         >
           <span className="flex items-center gap-1.5 whitespace-nowrap">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D97850] shadow-[0_0_6px_#D97850]" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-copper shadow-[0_0_6px_var(--palette-accent)]" />
             <span className="font-medium">00 · ABOUT</span>
           </span>
-          <span className="shrink-0 whitespace-nowrap text-[#D97850]">
+          <span className="shrink-0 whitespace-nowrap text-copper">
             {isHovered ? 'ENTER →' : 'OPEN ›'}
           </span>
         </div>

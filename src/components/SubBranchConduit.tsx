@@ -31,7 +31,7 @@ export function SubBranchConduit({
         >
           <motion.path
             d="M -40 0 L 44 0 Q 68 0 82 18 L 106 46 Q 118 60 140 60 L 960 60"
-            stroke="#D97850"
+            stroke="var(--palette-accent)"
             strokeWidth="1.6"
             strokeLinecap="round"
             initial={{ pathLength: 0, opacity: 0.4 }}
@@ -40,7 +40,7 @@ export function SubBranchConduit({
           />
           <motion.path
             d="M 18 0 L 18 28 Q 18 46 36 52 L 94 72 L 94 128"
-            stroke="#A85B43"
+            stroke="var(--palette-muted)"
             strokeWidth="1.2"
             strokeLinecap="round"
             initial={{ pathLength: 0, opacity: 0 }}
@@ -49,7 +49,7 @@ export function SubBranchConduit({
           />
           <motion.path
             d="M 82 18 Q 108 14 142 36 L 340 36"
-            stroke="#E7E3D8"
+            stroke="var(--palette-ink)"
             strokeWidth="0.9"
             opacity="0.45"
             initial={{ pathLength: 0 }}
@@ -62,13 +62,13 @@ export function SubBranchConduit({
             y="14"
             width="8"
             height="8"
-            fill="#171218"
-            stroke="#D97850"
+            fill="var(--palette-surface)"
+            stroke="var(--palette-accent)"
             strokeWidth="1.2"
           />
-          <circle cx="82" cy="18" r="1.5" fill="#E7E3D8" />
+          <circle cx="82" cy="18" r="1.5" fill="var(--palette-ink)" />
 
-          <circle r="2.8" fill="#E7E3D8" opacity="0.95">
+          <circle r="2.8" fill="var(--palette-ink)" opacity="0.95">
             <animateMotion
               dur="3.4s"
               repeatCount="indefinite"
@@ -78,8 +78,8 @@ export function SubBranchConduit({
         </svg>
 
         {/* Sub-branch origin badge */}
-        <div className="pointer-events-none absolute top-2 left-[14%] flex items-center gap-2 text-[9px] tracking-[0.2em] text-[#D97850] uppercase sm:left-[15%]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#D97850] shadow-[0_0_8px_#D97850]" />
+        <div className="pointer-events-none absolute top-2 left-[14%] flex items-center gap-2 text-[9px] tracking-[0.2em] text-copper uppercase sm:left-[15%]">
+          <span className="h-1.5 w-1.5 rounded-full bg-copper shadow-[0_0_8px_var(--palette-accent)]" />
           <span>
             SECTION // {isCore ? 'About AEGIS Club' : activePanel?.title}
           </span>
@@ -89,11 +89,11 @@ export function SubBranchConduit({
       {/* Connected Section Switcher — wraps cleanly on desktop so all 13 sections stay visible */}
       <nav
         aria-label="Circuit Sub-Branch Switcher"
-        className="relative -mt-2 mb-6 border border-[#D97850]/35 bg-[#141116]/88 px-3 py-2.5 backdrop-blur-sm"
+        className="relative -mt-2 mb-6 border border-copper/35 bg-obsidian/88 px-3 py-2.5 backdrop-blur-sm"
       >
-        <div className="mb-2 flex items-center justify-between text-[9px] tracking-[0.18em] text-[#E7E3D8]/65 uppercase">
+        <div className="mb-2 flex items-center justify-between text-[9px] tracking-[0.18em] text-ink/65 uppercase">
           <span>Jump to any AEGIS section</span>
-          <span className="text-[#D97850]">{VISUAL_PANELS.length + 1} Sections Connected</span>
+          <span className="text-copper">{VISUAL_PANELS.length + 1} Sections Connected</span>
         </div>
 
         <div className="relative flex items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
@@ -102,11 +102,11 @@ export function SubBranchConduit({
             to="/node/core-processor"
             className={`relative z-10 inline-flex shrink-0 items-center gap-1.5 border px-2.5 py-1 text-[10px] tracking-[0.12em] uppercase transition-all ${
               isCore
-                ? 'border-[#D97850] bg-[#26151D] text-[#E7E3D8] shadow-[0_0_14px_rgba(217,120,80,0.4)]'
-                : 'border-[#E7E3D8]/20 bg-[#171218] text-[#E7E3D8]/75 hover:border-[#D97850]/75 hover:text-[#E7E3D8]'
+                ? 'border-copper bg-plum text-ink shadow-[0_0_14px_color-mix(in srgb, var(--palette-accent) 40%, transparent)]'
+                : 'border-ink/20 bg-obsidian text-ink/75 hover:border-copper/75 hover:text-ink'
             }`}
           >
-            <Cpu className="h-3 w-3 text-[#D97850]" />
+            <Cpu className="h-3 w-3 text-copper" />
             <span>00 · About</span>
           </Link>
 
@@ -124,11 +124,11 @@ export function SubBranchConduit({
                   target="_blank"
                   rel="noopener noreferrer"
                   title={`${item.title} — ${item.shortDescription}`}
-                  className="relative z-10 inline-flex shrink-0 items-center gap-1.5 border border-[#E7E3D8]/20 bg-[#171218] px-2.5 py-1 text-[10px] tracking-[0.12em] text-[#E7E3D8]/75 uppercase transition-all hover:border-[#D97850]/75 hover:text-[#E7E3D8]"
+                  className="relative z-10 inline-flex shrink-0 items-center gap-1.5 border border-ink/20 bg-obsidian px-2.5 py-1 text-[10px] tracking-[0.12em] text-ink/75 uppercase transition-all hover:border-copper/75 hover:text-ink"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#A85B43]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-copper-muted" />
                   <span>{num} · {shortLabel}</span>
-                  <ArrowUpRight className="h-2.5 w-2.5 text-[#D97850]" />
+                  <ArrowUpRight className="h-2.5 w-2.5 text-copper" />
                 </a>
               );
             }
@@ -140,15 +140,15 @@ export function SubBranchConduit({
                 title={`${item.title} — ${item.shortDescription}`}
                 className={`relative z-10 inline-flex shrink-0 items-center gap-1.5 border px-2.5 py-1 text-[10px] tracking-[0.12em] uppercase transition-all ${
                   isActive
-                    ? 'border-[#D97850] bg-[#26151D] text-[#E7E3D8] shadow-[0_0_14px_rgba(217,120,80,0.45)]'
-                    : 'border-[#E7E3D8]/20 bg-[#171218] text-[#E7E3D8]/75 hover:border-[#D97850]/75 hover:text-[#E7E3D8]'
+                    ? 'border-copper bg-plum text-ink shadow-[0_0_14px_color-mix(in srgb, var(--palette-accent) 45%, transparent)]'
+                    : 'border-ink/20 bg-obsidian text-ink/75 hover:border-copper/75 hover:text-ink'
                 }`}
               >
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${
                     isActive
-                      ? 'bg-[#E7E3D8] shadow-[0_0_6px_#E7E3D8]'
-                      : 'bg-[#D97850]/75'
+                      ? 'bg-ink shadow-[0_0_6px_var(--palette-ink)]'
+                      : 'bg-copper/75'
                   }`}
                 />
                 <span>{num} · {shortLabel}</span>

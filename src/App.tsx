@@ -2,6 +2,7 @@ import { AnimatePresence } from 'framer-motion';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { DestinationPage } from './components/DestinationPage';
 import { MainCanvas } from './components/MainCanvas';
+import { PaletteSwitcher } from './components/PaletteSwitcher';
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -21,6 +22,7 @@ export function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <AnimatedRoutes />
+      <PaletteSwitcher />
     </BrowserRouter>
   );
 }

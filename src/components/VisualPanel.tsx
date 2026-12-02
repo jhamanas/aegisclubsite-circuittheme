@@ -32,12 +32,12 @@ export function VisualPanel({
 
   const borderStyles =
     borderVariant === 'thin-white'
-      ? 'border border-[#E7E3D8]/75'
+      ? 'border border-ink/75'
       : borderVariant === 'subtle-copper'
-        ? 'border border-[#D97850]/55'
+        ? 'border border-copper/55'
         : borderVariant === 'open-corner'
-          ? 'border border-[#E7E3D8]/25'
-          : 'border border-[#E7E3D8]/20';
+          ? 'border border-ink/25'
+          : 'border border-ink/20';
 
   const isBright = isHovered || isSelected || isConnectedToHovered;
   const shortNum = panel.code.match(/\d{2}/)?.[0] ?? '';
@@ -79,9 +79,9 @@ export function VisualPanel({
             panel.visualType === 'rec-pin'
               ? 'none'
               : isHovered || isSelected
-                ? '0 0 22px rgba(217, 120, 80, 0.42), 0 0 0 1px rgba(217, 120, 80, 0.85)'
+                ? '0 0 22px color-mix(in srgb, var(--palette-accent) 42%, transparent), 0 0 0 1px color-mix(in srgb, var(--palette-accent) 85%, transparent)'
                 : isConnectedToHovered
-                  ? '0 0 14px rgba(217, 120, 80, 0.24), 0 0 0 1px rgba(217, 120, 80, 0.45)'
+                  ? '0 0 14px color-mix(in srgb, var(--palette-accent) 24%, transparent), 0 0 0 1px color-mix(in srgb, var(--palette-accent) 45%, transparent)'
                   : '0 8px 20px rgba(10, 8, 12, 0.48)',
         }}
       >
@@ -93,8 +93,8 @@ export function VisualPanel({
             isHovered || isSelected ? 'opacity-100' : 'opacity-0'
           }`}
           style={{
-            boxShadow: 'inset 0 0 16px rgba(217, 120, 80, 0.3)',
-            border: panel.visualType === 'rec-pin' ? 'none' : '1px solid rgba(217, 120, 80, 0.72)',
+            boxShadow: 'inset 0 0 16px color-mix(in srgb, var(--palette-accent) 30%, transparent)',
+            border: panel.visualType === 'rec-pin' ? 'none' : '1px solid color-mix(in srgb, var(--palette-accent) 72%, transparent)',
           }}
         />
 
@@ -106,12 +106,12 @@ export function VisualPanel({
             fill="none"
             aria-hidden="true"
           >
-            <circle cx="40" cy="40" r="32" stroke="#D97850" strokeWidth="1.8" />
-            <circle cx="40" cy="40" r="22" stroke="#D97850" strokeWidth="1.5" />
-            <circle cx="40" cy="40" r="11" stroke="#D97850" strokeWidth="1.4" />
-            <circle cx="40" cy="40" r="3" fill="#D97850" />
-            <line x1="2" y1="40" x2="78" y2="40" stroke="#D97850" strokeWidth="1.3" />
-            <line x1="40" y1="2" x2="40" y2="78" stroke="#D97850" strokeWidth="1.3" />
+            <circle cx="40" cy="40" r="32" stroke="var(--palette-accent)" strokeWidth="1.8" />
+            <circle cx="40" cy="40" r="22" stroke="var(--palette-accent)" strokeWidth="1.5" />
+            <circle cx="40" cy="40" r="11" stroke="var(--palette-accent)" strokeWidth="1.4" />
+            <circle cx="40" cy="40" r="3" fill="var(--palette-accent)" />
+            <line x1="2" y1="40" x2="78" y2="40" stroke="var(--palette-accent)" strokeWidth="1.3" />
+            <line x1="40" y1="2" x2="40" y2="78" stroke="var(--palette-accent)" strokeWidth="1.3" />
           </svg>
         )}
 
@@ -124,7 +124,7 @@ export function VisualPanel({
             {Array.from({ length: decorativeMeta.rightDots }).map((_, i) => (
               <span
                 key={i}
-                className="block h-2 w-2 rounded-full bg-[#E7E3D8] shadow-[0_0_4px_rgba(231,227,216,0.35)]"
+                className="block h-2 w-2 rounded-full bg-ink shadow-[0_0_4px_color-mix(in srgb, var(--palette-ink) 35%, transparent)]"
               />
             ))}
           </div>
@@ -139,7 +139,7 @@ export function VisualPanel({
             {Array.from({ length: decorativeMeta.rightOrangeDots }).map((_, i) => (
               <span
                 key={i}
-                className="block h-3.5 w-3.5 rounded-full bg-[#D97850] shadow-[0_0_8px_rgba(217,120,80,0.45)]"
+                className="block h-3.5 w-3.5 rounded-full bg-copper shadow-[0_0_8px_color-mix(in srgb, var(--palette-accent) 45%, transparent)]"
               />
             ))}
           </div>
@@ -151,13 +151,13 @@ export function VisualPanel({
             alignRightEdge ? 'right-0' : 'left-0'
           } ${
             isHovered || isSelected
-              ? 'border-[#D97850] bg-[#26151D]/96 text-[#E7E3D8] shadow-[0_0_12px_rgba(217,120,80,0.45)]'
-              : 'border-[#D97850]/55 bg-[#141116]/92 text-[#E7E3D8]/92 shadow-[0_4px_10px_rgba(0,0,0,0.55)]'
+              ? 'border-copper bg-plum/96 text-ink shadow-[0_0_12px_color-mix(in srgb, var(--palette-accent) 45%, transparent)]'
+              : 'border-copper/55 bg-obsidian/92 text-ink/92 shadow-[0_4px_10px_rgba(0,0,0,0.55)]'
           }`}
         >
           <span
             className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-              isHovered || isSelected ? 'bg-[#E7E3D8]' : 'bg-[#D97850]'
+              isHovered || isSelected ? 'bg-ink' : 'bg-copper'
             }`}
           />
           <span className="font-medium">
@@ -165,15 +165,15 @@ export function VisualPanel({
             {shortTitle}
           </span>
           {panel.destinationType === 'external' ? (
-            <ArrowUpRight className="h-2.5 w-2.5 shrink-0 text-[#D97850]" />
+            <ArrowUpRight className="h-2.5 w-2.5 shrink-0 text-copper" />
           ) : (
-            <span className="shrink-0 text-[#D97850]/90">›</span>
+            <span className="shrink-0 text-copper/90">›</span>
           )}
         </div>
 
         {/* Hover Title & Telemetry Callout */}
         <div
-          className={`pointer-events-none absolute z-40 min-w-[195px] max-w-[245px] border border-[#D97850]/70 bg-[#171218]/96 px-2.5 py-2 shadow-[0_14px_34px_rgba(0,0,0,0.75)] backdrop-blur-sm transition-all duration-200 ${
+          className={`pointer-events-none absolute z-40 min-w-[195px] max-w-[245px] border border-copper/70 bg-obsidian/96 px-2.5 py-2 shadow-[0_14px_34px_rgba(0,0,0,0.75)] backdrop-blur-sm transition-all duration-200 ${
             alignRightEdge ? 'right-0' : 'left-0'
           } ${
             openTooltipAbove ? 'bottom-[calc(100%+8px)]' : 'top-[calc(100%+18px)]'
@@ -183,20 +183,20 @@ export function VisualPanel({
               : 'translate-y-1 opacity-0'
           }`}
         >
-          <div className="flex items-center justify-between gap-2 text-[9px] tracking-[0.18em] text-[#D97850] uppercase">
+          <div className="flex items-center justify-between gap-2 text-[9px] tracking-[0.18em] text-copper uppercase">
             <span>{panel.code}</span>
             {panel.destinationType === 'external' ? (
-              <span className="inline-flex items-center gap-0.5 text-[#E7E3D8]/80">
+              <span className="inline-flex items-center gap-0.5 text-ink/80">
                 EXT <ArrowUpRight className="h-2.5 w-2.5" />
               </span>
             ) : (
-              <span className="text-[#E7E3D8]/75">OPEN SECTION →</span>
+              <span className="text-ink/75">OPEN SECTION →</span>
             )}
           </div>
-          <div className="mt-0.5 font-sans text-xs font-medium tracking-wide text-[#E7E3D8]">
+          <div className="mt-0.5 font-sans text-xs font-medium tracking-wide text-ink">
             {panel.title}
           </div>
-          <div className="mt-0.5 text-[10px] leading-snug text-[#E7E3D8]/75">
+          <div className="mt-0.5 text-[10px] leading-snug text-ink/75">
             {panel.shortDescription}
           </div>
         </div>

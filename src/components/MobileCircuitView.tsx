@@ -68,20 +68,20 @@ export function MobileCircuitView({
           transition={{ duration: 0.5, delay: skipIntro ? 0 : 0.2 }}
           className="pointer-events-none absolute top-14 right-6 flex gap-3.5"
         >
-          <span className="h-2.5 w-2.5 rounded-full bg-[#E7E3D8]/90" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#E7E3D8]/90" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#E7E3D8]/90" />
+          <span className="h-2.5 w-2.5 rounded-full bg-ink/90" />
+          <span className="h-2.5 w-2.5 rounded-full bg-ink/90" />
+          <span className="h-2.5 w-2.5 rounded-full bg-ink/90" />
         </motion.div>
         <div className="pointer-events-none absolute top-11 left-6 flex gap-5">
           <motion.span
             animate={{ opacity: [0.95, 0.45, 0.95], scale: [1, 1.15, 1] }}
             transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-            className="h-2 w-2 rounded-full bg-[#D97850]/90"
+            className="h-2 w-2 rounded-full bg-copper/90"
           />
           <motion.span
             animate={{ opacity: [0.55, 0.95, 0.55] }}
             transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="h-2 w-2 rounded-full bg-[#D97850]/90"
+            className="h-2 w-2 rounded-full bg-copper/90"
           />
         </div>
 
@@ -93,17 +93,17 @@ export function MobileCircuitView({
           className="pointer-events-none absolute top-[54%] left-3"
         >
           <svg viewBox="0 0 36 36" className="h-8 w-8" fill="none">
-            <circle cx="18" cy="18" r="2.2" fill="#E7E3D8" />
-            <circle cx="18" cy="7" r="2.2" fill="#E7E3D8" />
-            <circle cx="18" cy="29" r="2.2" fill="#E7E3D8" />
-            <circle cx="7" cy="18" r="2.2" fill="#E7E3D8" />
-            <circle cx="29" cy="18" r="2.2" fill="#E7E3D8" />
+            <circle cx="18" cy="18" r="2.2" fill="var(--palette-ink)" />
+            <circle cx="18" cy="7" r="2.2" fill="var(--palette-ink)" />
+            <circle cx="18" cy="29" r="2.2" fill="var(--palette-ink)" />
+            <circle cx="7" cy="18" r="2.2" fill="var(--palette-ink)" />
+            <circle cx="29" cy="18" r="2.2" fill="var(--palette-ink)" />
           </svg>
         </motion.div>
         <div className="pointer-events-none absolute top-[48%] right-5 flex flex-col gap-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#E7E3D8]/85" />
-          <span className="h-1.5 w-1.5 rounded-full bg-[#E7E3D8]/85" />
-          <span className="h-1.5 w-1.5 rounded-full bg-[#E7E3D8]/85" />
+          <span className="h-1.5 w-1.5 rounded-full bg-ink/85" />
+          <span className="h-1.5 w-1.5 rounded-full bg-ink/85" />
+          <span className="h-1.5 w-1.5 rounded-full bg-ink/85" />
         </div>
 
         {/* Hand Illustration with subtle living float */}
@@ -134,7 +134,7 @@ export function MobileCircuitView({
           className="pointer-events-none absolute bottom-0 left-1/2 z-10 h-[48%] w-[54%] -translate-x-1/2 rounded-xl"
           style={{
             background:
-              'radial-gradient(circle at 55% 65%, rgba(217, 120, 80, 0.28) 0%, transparent 72%)',
+              'radial-gradient(circle at 55% 65%, color-mix(in srgb, var(--palette-accent) 28%, transparent) 0%, transparent 72%)',
           }}
         />
 
@@ -146,7 +146,7 @@ export function MobileCircuitView({
           transition={{ duration: skipIntro ? 0.2 : 0.75, delay: skipIntro ? 0 : 0.12 }}
           onClick={onSelectChip}
           aria-label="About AEGIS Club — Inspect Central Club Core"
-          className="absolute bottom-2 left-1/2 z-20 h-[44%] w-[48%] -translate-x-1/2 overflow-hidden rounded-[10px] border border-[#D97850]/45 bg-[#171218] shadow-[0_10px_26px_rgba(10,8,12,0.72)] active:scale-[0.98]"
+          className="absolute bottom-2 left-1/2 z-20 h-[44%] w-[48%] -translate-x-1/2 overflow-hidden rounded-[10px] border border-copper/45 bg-obsidian shadow-[0_10px_26px_rgba(10,8,12,0.72)] active:scale-[0.98]"
         >
           <svg
             viewBox={`${CENTRAL_CHIP_BOUNDS.x} ${CENTRAL_CHIP_BOUNDS.y} ${CENTRAL_CHIP_BOUNDS.width} ${CENTRAL_CHIP_BOUNDS.height}`}
@@ -154,9 +154,9 @@ export function MobileCircuitView({
             fill="none"
           >
             <radialGradient id="mobileCornerFlare" cx="94%" cy="90%" r="36%">
-              <stop offset="0%" stopColor="#E7E3D8" stopOpacity="0.95" />
-              <stop offset="24%" stopColor="#D97850" stopOpacity="0.7" />
-              <stop offset="100%" stopColor="#D97850" stopOpacity="0" />
+              <stop offset="0%" stopColor="var(--palette-ink)" stopOpacity="0.95" />
+              <stop offset="24%" stopColor="var(--palette-accent)" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="var(--palette-accent)" stopOpacity="0" />
             </radialGradient>
             <rect
               x={CENTRAL_CHIP_BOUNDS.x}
@@ -166,7 +166,7 @@ export function MobileCircuitView({
               fill="url(#mobileCornerFlare)"
               opacity={0.55}
             />
-            <g stroke="#D97850" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <g stroke="var(--palette-accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               {MOBILE_CHIP_TRACES.map((d, idx) => (
                 <motion.path
                   key={idx}
@@ -190,19 +190,19 @@ export function MobileCircuitView({
                 cx={cx}
                 cy={cy}
                 r={3.8}
-                fill="#D97850"
+                fill="var(--palette-accent)"
                 initial={skipIntro ? false : { scale: 0, opacity: 0 }}
                 animate={{ scale: 1, opacity: 0.95 }}
                 transition={{ delay: skipIntro ? 0 : 0.45 + idx * 0.03, duration: 0.25 }}
               />
             ))}
-            <rect x={474} y={504} width={56} height={56} rx={2} fill="#1A1318" stroke="#D97850" strokeWidth={2} />
+            <rect x={474} y={504} width={56} height={56} rx={2} fill="var(--palette-surface)" stroke="var(--palette-accent)" strokeWidth={2} />
             <rect
               x={484}
               y={514}
               width={36}
               height={36}
-              stroke="#A85B43"
+              stroke="var(--palette-muted)"
               strokeWidth={0.9}
               strokeDasharray="3 2"
               opacity={0.75}
@@ -211,28 +211,28 @@ export function MobileCircuitView({
               cx={502}
               cy={532}
               r={4.5}
-              fill="#D97850"
+              fill="var(--palette-accent)"
               animate={{ opacity: [0.45, 1, 0.45], scale: [0.9, 1.22, 0.9] }}
               transition={{ duration: 3.0, repeat: Infinity, ease: 'easeInOut' }}
             />
             <motion.path
               d="M 648 646 L 650 660 L 664 662 L 650 664 L 648 678 L 646 664 L 632 662 L 646 660 Z"
-              fill="#E7E3D8"
+              fill="var(--palette-ink)"
               animate={{ opacity: [0.5, 0.95, 0.5], scale: [0.95, 1.12, 0.95] }}
               transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
             />
           </svg>
-          <div className="pointer-events-none absolute right-2 bottom-1.5 left-2 flex items-center justify-between rounded-[3px] border border-[#D97850]/55 bg-[#171218]/90 px-2 py-0.5 text-[8.5px] tracking-[0.14em] text-[#E7E3D8] uppercase">
+          <div className="pointer-events-none absolute right-2 bottom-1.5 left-2 flex items-center justify-between rounded-[3px] border border-copper/55 bg-obsidian/90 px-2 py-0.5 text-[8.5px] tracking-[0.14em] text-ink uppercase">
             <span>00 · About AEGIS</span>
-            <span className="text-[#D97850]">Tap →</span>
+            <span className="text-copper">Tap →</span>
           </div>
         </motion.button>
       </div>
 
       {/* Clear mobile tap guide before the branch cards */}
       <div className="mt-2 mb-1 flex items-center justify-center">
-        <div className="inline-flex items-center gap-2 border border-[#D97850]/40 bg-[#141116]/85 px-3 py-1 text-[9px] tracking-[0.16em] text-[#E7E3D8]/85 uppercase">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#D97850]" />
+        <div className="inline-flex items-center gap-2 border border-copper/40 bg-obsidian/85 px-3 py-1 text-[9px] tracking-[0.16em] text-ink/85 uppercase">
+          <span className="h-1.5 w-1.5 rounded-full bg-copper" />
           <span>Tap core chip above or any card below</span>
         </div>
       </div>
@@ -249,12 +249,12 @@ export function MobileCircuitView({
             animate={{ scaleY: 1 }}
             transition={{ duration: skipIntro ? 0 : 1.3, delay: skipIntro ? 0 : 0.35, ease: 'easeOut' }}
             style={{ transformOrigin: 'top center' }}
-            className="relative h-full w-[1.5px] bg-[#D97850]/90"
+            className="relative h-full w-[1.5px] bg-copper/90"
           >
             <motion.span
               animate={{ top: ['0%', '98%'] }}
               transition={{ duration: 5.5, repeat: Infinity, ease: 'linear' }}
-              className="absolute left-1/2 h-3 w-1.5 -translate-x-1/2 rounded-full bg-[#E7E3D8] shadow-[0_0_8px_#D97850]"
+              className="absolute left-1/2 h-3 w-1.5 -translate-x-1/2 rounded-full bg-ink shadow-[0_0_8px_var(--palette-accent)]"
             />
           </motion.div>
 
@@ -263,12 +263,12 @@ export function MobileCircuitView({
             animate={{ scaleY: 1 }}
             transition={{ duration: skipIntro ? 0 : 1.4, delay: skipIntro ? 0 : 0.45, ease: 'easeOut' }}
             style={{ transformOrigin: 'top center' }}
-            className="relative h-full w-[1.5px] bg-[#A85B43]/75"
+            className="relative h-full w-[1.5px] bg-copper-muted/75"
           >
             <motion.span
               animate={{ top: ['0%', '98%'] }}
               transition={{ duration: 6.8, delay: 2.5, repeat: Infinity, ease: 'linear' }}
-              className="absolute left-1/2 h-2.5 w-1 -translate-x-1/2 rounded-full bg-[#F3A683] shadow-[0_0_6px_#D97850]"
+              className="absolute left-1/2 h-2.5 w-1 -translate-x-1/2 rounded-full bg-copper-bright shadow-[0_0_6px_var(--palette-accent)]"
             />
           </motion.div>
         </div>
@@ -304,7 +304,7 @@ export function MobileCircuitView({
                 >
                   <motion.path
                     d={branchPath}
-                    stroke={isSelected ? '#E7E3D8' : '#D97850'}
+                    stroke={isSelected ? 'var(--palette-ink)' : 'var(--palette-accent)'}
                     strokeWidth={isSelected ? 2.2 : 1.6}
                     opacity={isSelected ? 1 : 0.92}
                     initial={skipIntro ? false : { pathLength: 0 }}
@@ -317,11 +317,11 @@ export function MobileCircuitView({
                     y="20"
                     width="6"
                     height="6"
-                    fill="#171218"
-                    stroke="#D97850"
+                    fill="var(--palette-surface)"
+                    stroke="var(--palette-accent)"
                     strokeWidth="1.2"
                   />
-                  <circle r={isSelected ? 2.8 : 2.1} fill="#E7E3D8" opacity="0.95">
+                  <circle r={isSelected ? 2.8 : 2.1} fill="var(--palette-ink)" opacity="0.95">
                     <animateMotion
                       dur={`${2.6 + (index % 3) * 0.5}s`}
                       begin={`${(index % 4) * 0.4}s`}
@@ -337,12 +337,12 @@ export function MobileCircuitView({
                   onClick={() => onSelectPanel(panel)}
                   className={`group relative w-[45%] text-left transition-all active:scale-[0.98] ${
                     isSelected
-                      ? 'ring-1 ring-[#E7E3D8]'
-                      : 'border border-[#E7E3D8]/25 hover:border-[#D97850]/80'
+                      ? 'ring-1 ring-ink'
+                      : 'border border-ink/25 hover:border-copper/80'
                   }`}
                   style={{
                     boxShadow: isSelected
-                      ? '0 0 24px rgba(217,120,80,0.45)'
+                      ? '0 0 24px color-mix(in srgb, var(--palette-accent) 45%, transparent)'
                       : '0 8px 22px rgba(10,8,12,0.55)',
                   }}
                 >
@@ -355,20 +355,20 @@ export function MobileCircuitView({
                   >
                     <PanelArtwork panel={panel} isHovered={isSelected} />
                   </div>
-                  <div className="border-t border-[#D97850]/35 bg-[#171218]/92 px-2 py-2">
-                    <div className="flex items-center justify-between text-[8.5px] tracking-[0.14em] text-[#D97850] uppercase">
+                  <div className="border-t border-copper/35 bg-obsidian/92 px-2 py-2">
+                    <div className="flex items-center justify-between text-[8.5px] tracking-[0.14em] text-copper uppercase">
                       <span className="truncate">{panel.code}</span>
                       {panel.destinationType === 'external' && (
-                        <ArrowUpRight className="h-3 w-3 shrink-0 text-[#E7E3D8]/75" />
+                        <ArrowUpRight className="h-3 w-3 shrink-0 text-ink/75" />
                       )}
                     </div>
-                    <div className="mt-0.5 font-sans text-[11px] font-medium leading-tight text-[#E7E3D8]">
+                    <div className="mt-0.5 font-sans text-[11px] font-medium leading-tight text-ink">
                       {panel.title}
                     </div>
-                    <div className="mt-1 text-[9.5px] leading-snug text-[#E7E3D8]/70">
+                    <div className="mt-1 text-[9.5px] leading-snug text-ink/70">
                       {panel.shortDescription}
                     </div>
-                    <div className="mt-1.5 flex items-center justify-between gap-2 border-t border-[#E7E3D8]/10 pt-1 text-[8px] tracking-[0.12em] text-[#D97850] uppercase">
+                    <div className="mt-1.5 flex items-center justify-between gap-2 border-t border-ink/10 pt-1 text-[8px] tracking-[0.12em] text-copper uppercase">
                       <span className="min-w-0 truncate">{panel.category}</span>
                       <span className="shrink-0 whitespace-nowrap">Explore →</span>
                     </div>

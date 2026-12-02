@@ -7,7 +7,7 @@ interface FloatingDotProps {
 }
 
 export function FloatingDot({ dot, index }: FloatingDotProps) {
-  const fill = dot.color === 'orange' ? '#D97850' : '#E7E3D8';
+  const fill = dot.color === 'orange' ? 'var(--palette-accent)' : 'var(--palette-ink)';
 
   return (
     <motion.circle

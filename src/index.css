@@ -1,15 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --forest-green: #164A35;
-  --deep-green: #0C3024;
-  --near-black: #171218;
-  --dark-burgundy: #26151D;
-  --copper-orange: #D97850;
-  --muted-orange: #A85B43;
-  --warm-white: #E7E3D8;
+  --palette-bg-1: #164A35;
+  --palette-bg-2: #0C3024;
+  --palette-surface: #171218;
+  --palette-surface-alt: #26151D;
+  --palette-header-bg: rgba(13, 40, 29, 0.92);
+  --palette-accent: #D97850;
+  --palette-accent-bright: #F29A72;
+  --palette-muted: #A85B43;
+  --palette-ink: #E7E3D8;
+  --palette-hand-filter: none;
+
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+}
+
+@theme inline {
+  --color-copper: var(--palette-accent);
+  --color-copper-bright: var(--palette-accent-bright);
+  --color-copper-muted: var(--palette-muted);
+  --color-ink: var(--palette-ink);
+  --color-obsidian: var(--palette-surface);
+  --color-plum: var(--palette-surface-alt);
+  --color-emerald-mid: var(--palette-bg-1);
+  --color-emerald-deep: var(--palette-bg-2);
 }
 
 html,
@@ -17,8 +32,8 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background-color: var(--near-black);
-  color: var(--warm-white);
+  background-color: var(--palette-surface);
+  color: var(--palette-ink);
   font-family: var(--font-mono);
   overflow-x: clip;
 }
@@ -28,15 +43,16 @@ body {
   width: 100%;
 }
 
-/* Signature green-to-burgundy poster atmosphere matching the reference artwork */
+/* Signature multi-stop poster atmosphere driven by active palette variables */
 .poster-atmosphere {
-  background-color: #171218;
+  background-color: var(--palette-surface);
   background-image:
-    radial-gradient(ellipse 95% 65% at 28% 22%, rgba(22, 74, 53, 0.96) 0%, rgba(12, 48, 36, 0.72) 48%, transparent 78%),
-    radial-gradient(ellipse 85% 58% at 78% 18%, rgba(22, 74, 53, 0.92) 0%, rgba(12, 48, 36, 0.6) 52%, transparent 80%),
-    radial-gradient(ellipse 80% 60% at 86% 84%, rgba(38, 21, 29, 0.95) 0%, rgba(23, 18, 24, 0.75) 55%, transparent 85%),
-    radial-gradient(ellipse 70% 50% at 22% 85%, rgba(23, 18, 24, 0.98) 0%, transparent 75%),
-    linear-gradient(158deg, #164A35 0%, #0C3024 38%, #171218 68%, #26151D 100%);
+    radial-gradient(ellipse 95% 65% at 28% 22%, color-mix(in srgb, var(--palette-bg-1) 96%, transparent) 0%, color-mix(in srgb, var(--palette-bg-2) 72%, transparent) 48%, transparent 78%),
+    radial-gradient(ellipse 85% 58% at 78% 18%, color-mix(in srgb, var(--palette-bg-1) 92%, transparent) 0%, color-mix(in srgb, var(--palette-bg-2) 60%, transparent) 52%, transparent 80%),
+    radial-gradient(ellipse 80% 60% at 86% 84%, color-mix(in srgb, var(--palette-surface-alt) 95%, transparent) 0%, color-mix(in srgb, var(--palette-surface) 75%, transparent) 55%, transparent 85%),
+    radial-gradient(ellipse 70% 50% at 22% 85%, color-mix(in srgb, var(--palette-surface) 98%, transparent) 0%, transparent 75%),
+    linear-gradient(158deg, var(--palette-bg-1) 0%, var(--palette-bg-2) 38%, var(--palette-surface) 68%, var(--palette-surface-alt) 100%);
+  transition: background-color 0.35s ease;
 }
 
 /* Fine analog risograph film grain overlay */
@@ -81,13 +97,13 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0C3024;
+  background: var(--palette-bg-2);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #A85B43;
+  background: var(--palette-muted);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #D97850;
+  background: var(--palette-accent);
 }

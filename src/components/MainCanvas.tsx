@@ -77,9 +77,9 @@ export function MainCanvas() {
 
       {/* Subtle ambient peripheral dots for wide desktop viewports */}
       <div className="pointer-events-none fixed inset-0 hidden overflow-hidden lg:block" aria-hidden="true">
-        <span className="absolute top-[16%] left-[5%] h-2 w-2 rounded-full bg-[#D97850]/35" />
-        <span className="absolute top-[42%] right-[4%] h-2.5 w-2.5 rounded-full bg-[#E7E3D8]/20" />
-        <span className="absolute bottom-[18%] left-[4%] h-1.5 w-1.5 rounded-full bg-[#E7E3D8]/25" />
+        <span className="absolute top-[16%] left-[5%] h-2 w-2 rounded-full bg-copper/35" />
+        <span className="absolute top-[42%] right-[4%] h-2.5 w-2.5 rounded-full bg-ink/20" />
+        <span className="absolute bottom-[18%] left-[4%] h-1.5 w-1.5 rounded-full bg-ink/25" />
       </div>
 
       {/* DESKTOP / TABLET: Full Reference Poster Stage */}

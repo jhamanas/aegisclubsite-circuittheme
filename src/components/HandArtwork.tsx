@@ -48,8 +48,8 @@ export function HandArtwork({ chipActive = false, skipIntro = false }: HandArtwo
           className="h-full w-full object-contain object-left-top transition-[filter] duration-500"
           style={{
             filter: chipActive
-              ? 'contrast(1.08) brightness(1.06) drop-shadow(0 16px 24px rgba(10, 8, 12, 0.62))'
-              : 'contrast(1.05) brightness(0.98) drop-shadow(0 16px 22px rgba(10, 8, 12, 0.56))',
+              ? 'var(--palette-hand-filter) contrast(1.08) brightness(1.06) drop-shadow(0 16px 24px rgba(10, 8, 12, 0.62))'
+              : 'var(--palette-hand-filter) contrast(1.05) brightness(0.98) drop-shadow(0 16px 22px rgba(10, 8, 12, 0.56))',
           }}
         />
         {/* Subtle warm contact bounce under the curled fingertips */}
@@ -61,7 +61,7 @@ export function HandArtwork({ chipActive = false, skipIntro = false }: HandArtwo
             width: '32%',
             height: '16%',
             background:
-              'radial-gradient(ellipse at center, rgba(217, 120, 80, 0.24) 0%, transparent 70%)',
+              'radial-gradient(ellipse at center, color-mix(in srgb, var(--palette-accent) 26%, transparent) 0%, transparent 70%)',
             opacity: chipActive ? 0.95 : 0.45,
           }}
         />
