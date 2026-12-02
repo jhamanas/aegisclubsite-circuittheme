@@ -95,8 +95,8 @@ export const SITE_PALETTES: SitePalette[] = [
   },
   {
     id: 'matrix-phosphor',
-    name: 'Matrix Phosphor',
-    mood: 'Terminal emerald & mint glow',
+    name: 'Emerald Phosphor',
+    mood: 'Terminal green & mint glow',
     swatches: ['#0A3F26', '#090E0B', '#34D399'],
     vars: {
       bg1: '#0A3F26',

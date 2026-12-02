@@ -153,7 +153,7 @@ export function DecorativeElement() {
         fontFamily="IBM Plex Mono, monospace"
         letterSpacing="1.6"
       >
-        DSCE // CSCY
+        AEGIS // NODE
       </text>
       <text
         x="186"

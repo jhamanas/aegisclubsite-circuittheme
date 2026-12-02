@@ -75,7 +75,7 @@ export function AboutClubView() {
   return (
     <div className="sm:pl-6">
       <div className="mb-4">
-        <AegisBrandBadge subtitle="DAYANANDA SAGAR COLLEGE OF ENGINEERING" />
+        <AegisBrandBadge />
       </div>
       <div className="flex items-center gap-2.5 text-[10px] tracking-[0.24em] text-copper uppercase">
         <Cpu className="h-4 w-4" />

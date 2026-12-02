@@ -94,13 +94,13 @@ export function NavigationOverlay({
 
   const aboutMatches =
     !normalizedQuery ||
-    'about aegis core dsce mission overview'.includes(normalizedQuery);
+    'about aegis core mission overview'.includes(normalizedQuery);
 
   return (
     <>
       {/* Top-left AEGIS club emblem + newcomer orientation cue */}
       <div className="absolute top-3 left-3 z-40 flex flex-col items-start gap-1.5 md:fixed">
-        <AegisBrandBadge subtitle="DSCE CYBER SECURITY" />
+        <AegisBrandBadge />
         <div className="pointer-events-none hidden items-center gap-1.5 border border-ink/15 bg-obsidian/82 px-2.5 py-1 text-[9px] tracking-[0.14em] text-ink/80 uppercase backdrop-blur-md lg:flex">
           <span className="h-1.5 w-1.5 rounded-full bg-copper shadow-[0_0_6px_var(--palette-accent)]" />
           <span>Click any labeled circuit node or jump below</span>
@@ -273,7 +273,7 @@ export function NavigationOverlay({
                       00 · CORE ORIGIN
                     </div>
                     <div className="font-sans text-xs font-medium text-ink">
-                      About AEGIS Club (DSCE)
+                      About AEGIS
                     </div>
                     <div className="mt-0.5 truncate text-[10px] text-ink/65">
                       Club mission, stats &amp; all connected branches

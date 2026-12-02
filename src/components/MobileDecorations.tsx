@@ -187,7 +187,7 @@ export function MobileRowDecoration({ index, alignRight }: MobileRowDecorationPr
             fontFamily="IBM Plex Mono, monospace"
             letterSpacing="1.4"
           >
-            DSCE // BLR
+            AEGIS // 07
           </text>
         </svg>
       )}
@@ -274,7 +274,7 @@ export function MobileRowDecoration({ index, alignRight }: MobileRowDecorationPr
             fontFamily="IBM Plex Mono, monospace"
             letterSpacing="1.5"
           >
-            DSCE // CSCY
+            AEGIS // NODE
           </text>
         </svg>
       )}
