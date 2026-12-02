@@ -1,8 +1,9 @@
 export interface SitePalette {
   id: string;
   name: string;
+  group: 'classic' | 'combo';
   mood: string;
-  swatches: [string, string, string];
+  swatches: [string, string, string, string];
   vars: {
     bg1: string;
     bg2: string;
@@ -21,11 +22,13 @@ export const DEFAULT_PALETTE_ID = 'emerald-copper';
 export const PALETTE_STORAGE_KEY = 'aegis-temp-palette';
 
 export const SITE_PALETTES: SitePalette[] = [
+  // Multi-Color Combo Sets (contrasting poster sky, undertone, primary & secondary traces)
   {
     id: 'emerald-copper',
-    name: 'Emerald & Copper',
-    mood: 'Original risograph poster default',
-    swatches: ['#164A35', '#171218', '#D97850'],
+    name: 'Emerald · Plum · Copper',
+    group: 'combo',
+    mood: 'Original forest, burgundy & copper trio',
+    swatches: ['#164A35', '#26151D', '#D97850', '#A85B43'],
     vars: {
       bg1: '#164A35',
       bg2: '#0C3024',
@@ -40,10 +43,127 @@ export const SITE_PALETTES: SitePalette[] = [
     },
   },
   {
+    id: 'teal-violet-coral',
+    name: 'Teal · Violet · Coral',
+    group: 'combo',
+    mood: 'Deep petrol teal, plum & coral-violet traces',
+    swatches: ['#0B4347', '#2B142E', '#FF785A', '#C084FC'],
+    vars: {
+      bg1: '#0B4347',
+      bg2: '#07252B',
+      surface: '#140F1C',
+      surfaceAlt: '#2B142E',
+      headerBg: 'rgba(7, 37, 43, 0.92)',
+      accent: '#FF785A',
+      accentBright: '#FFA08A',
+      muted: '#C084FC',
+      ink: '#F2EEF7',
+      handFilter: 'hue-rotate(-4deg) saturate(1.12)',
+    },
+  },
+  {
+    id: 'sapphire-plum-mint',
+    name: 'Sapphire · Plum · Mint',
+    group: 'combo',
+    mood: 'Royal navy, eggplant & mint + amber dual traces',
+    swatches: ['#16336B', '#2C142B', '#2DD4BF', '#F59E0B'],
+    vars: {
+      bg1: '#16336B',
+      bg2: '#0D1B3E',
+      surface: '#120E1A',
+      surfaceAlt: '#2C142B',
+      headerBg: 'rgba(13, 27, 62, 0.92)',
+      accent: '#2DD4BF',
+      accentBright: '#5EEAD4',
+      muted: '#F59E0B',
+      ink: '#ECFDF5',
+      handFilter: 'grayscale(0.35) sepia(0.28) hue-rotate(132deg) saturate(1.25)',
+    },
+  },
+  {
+    id: 'olive-wine-sky',
+    name: 'Olive · Wine · Glacier',
+    group: 'combo',
+    mood: 'Moss olive, bordeaux wine & sky + rust traces',
+    swatches: ['#2E3E1F', '#3A141E', '#38BDF8', '#D97850'],
+    vars: {
+      bg1: '#2E3E1F',
+      bg2: '#182211',
+      surface: '#141115',
+      surfaceAlt: '#3A141E',
+      headerBg: 'rgba(24, 34, 17, 0.92)',
+      accent: '#38BDF8',
+      accentBright: '#7DD3FC',
+      muted: '#D97850',
+      ink: '#EFECE4',
+      handFilter: 'grayscale(0.45) sepia(0.3) hue-rotate(158deg) saturate(1.3)',
+    },
+  },
+  {
+    id: 'slate-rust-lime',
+    name: 'Slate · Rust · Acid Lime',
+    group: 'combo',
+    mood: 'Steel slate, terracotta & lime + orange traces',
+    swatches: ['#1B3147', '#3A1D16', '#A3E635', '#FB923C'],
+    vars: {
+      bg1: '#1B3147',
+      bg2: '#0F1B29',
+      surface: '#161210',
+      surfaceAlt: '#3A1D16',
+      headerBg: 'rgba(15, 27, 41, 0.92)',
+      accent: '#A3E635',
+      accentBright: '#BEF264',
+      muted: '#FB923C',
+      ink: '#F1F5EE',
+      handFilter: 'hue-rotate(68deg) saturate(1.1)',
+    },
+  },
+  {
+    id: 'aubergine-jade-amber',
+    name: 'Aubergine · Jade · Gold',
+    group: 'combo',
+    mood: 'Deep violet, emerald corner & gold + rose traces',
+    swatches: ['#33194D', '#0F3227', '#FBBF24', '#F472B6'],
+    vars: {
+      bg1: '#33194D',
+      bg2: '#1B0D29',
+      surface: '#101514',
+      surfaceAlt: '#0F3227',
+      headerBg: 'rgba(27, 13, 41, 0.92)',
+      accent: '#FBBF24',
+      accentBright: '#FDE68A',
+      muted: '#F472B6',
+      ink: '#F7F1E5',
+      handFilter: 'hue-rotate(16deg) saturate(1.14)',
+    },
+  },
+  {
+    id: 'burgundy-navy-ice',
+    name: 'Burgundy · Navy · Ice',
+    group: 'combo',
+    mood: 'Deep wine, abyssal blue & cyan + rose traces',
+    swatches: ['#4C1524', '#122547', '#22D3EE', '#FB7185'],
+    vars: {
+      bg1: '#4C1524',
+      bg2: '#260A13',
+      surface: '#0B101B',
+      surfaceAlt: '#122547',
+      headerBg: 'rgba(38, 10, 19, 0.92)',
+      accent: '#22D3EE',
+      accentBright: '#67E8F9',
+      muted: '#FB7185',
+      ink: '#F0F4F8',
+      handFilter: 'grayscale(0.45) sepia(0.32) hue-rotate(150deg) saturate(1.4)',
+    },
+  },
+
+  // Focused Classic Themes
+  {
     id: 'midnight-cyan',
     name: 'Midnight Cyan',
+    group: 'classic',
     mood: 'Deep navy slate & electric cyan',
-    swatches: ['#0D3B4F', '#0B1018', '#38BDF8'],
+    swatches: ['#0D3B4F', '#0B1018', '#38BDF8', '#0284C7'],
     vars: {
       bg1: '#0D3B4F',
       bg2: '#071E29',
@@ -60,8 +180,9 @@ export const SITE_PALETTES: SitePalette[] = [
   {
     id: 'crimson-redline',
     name: 'Red Team Crimson',
+    group: 'classic',
     mood: 'Smoked obsidian & signal crimson',
-    swatches: ['#4A1320', '#140B0F', '#F43F5E'],
+    swatches: ['#4A1320', '#2D1119', '#F43F5E', '#BE123C'],
     vars: {
       bg1: '#4A1320',
       bg2: '#250810',
@@ -78,8 +199,9 @@ export const SITE_PALETTES: SitePalette[] = [
   {
     id: 'cobalt-amber',
     name: 'Cobalt & Amber',
+    group: 'classic',
     mood: 'Tactical indigo & gold traces',
-    swatches: ['#162E63', '#0D101B', '#F59E0B'],
+    swatches: ['#162E63', '#231A38', '#F59E0B', '#B45309'],
     vars: {
       bg1: '#162E63',
       bg2: '#0B183B',
@@ -96,8 +218,9 @@ export const SITE_PALETTES: SitePalette[] = [
   {
     id: 'matrix-phosphor',
     name: 'Emerald Phosphor',
+    group: 'classic',
     mood: 'Terminal green & mint glow',
-    swatches: ['#0A3F26', '#090E0B', '#34D399'],
+    swatches: ['#0A3F26', '#0F291B', '#34D399', '#059669'],
     vars: {
       bg1: '#0A3F26',
       bg2: '#051F13',
@@ -114,8 +237,9 @@ export const SITE_PALETTES: SitePalette[] = [
   {
     id: 'obsidian-gold',
     name: 'Stealth Gold',
+    group: 'classic',
     mood: 'Graphite charcoal & champagne gold',
-    swatches: ['#272A32', '#0D0E12', '#EAB308'],
+    swatches: ['#272A32', '#221D13', '#EAB308', '#A16207'],
     vars: {
       bg1: '#272A32',
       bg2: '#14161B',

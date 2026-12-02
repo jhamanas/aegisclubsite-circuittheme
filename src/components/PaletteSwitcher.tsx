@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Palette, RotateCcw, X } from 'lucide-react';
+import { Check, ChevronRight, Palette, RotateCcw, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import {
   applyPalette,
@@ -7,24 +7,62 @@ import {
   getPaletteById,
   loadSavedPaletteId,
   SITE_PALETTES,
+  type SitePalette,
 } from '../data/palettes';
 
 /**
- * Temporary floating color palette switcher allowing visitors to preview the
- * website across multiple curated color combinations.
+ * Temporary floating color palette switcher allowing visitors to preview and
+ * cycle through curated multi-color combo sets and classic themes live.
  */
 export function PaletteSwitcher() {
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>(() => loadSavedPaletteId());
 
   const activePalette = getPaletteById(activeId);
+  const comboPalettes = SITE_PALETTES.filter((p) => p.group === 'combo');
+  const classicPalettes = SITE_PALETTES.filter((p) => p.group === 'classic');
 
   useEffect(() => {
     applyPalette(activePalette);
   }, [activePalette]);
 
-  const selectPalette = (id: string) => {
-    setActiveId(id);
+  const cycleNext = () => {
+    const idx = SITE_PALETTES.findIndex((p) => p.id === activeId);
+    const next = SITE_PALETTES[(idx + 1) % SITE_PALETTES.length];
+    setActiveId(next.id);
+  };
+
+  const renderItem = (palette: SitePalette) => {
+    const isSelected = palette.id === activeId;
+    return (
+      <button
+        key={palette.id}
+        type="button"
+        onClick={() => setActiveId(palette.id)}
+        className={`flex w-full cursor-pointer items-center justify-between border px-2.5 py-2 text-left transition-colors ${
+          isSelected
+            ? 'border-copper bg-plum/90 text-ink'
+            : 'border-ink/15 bg-obsidian/70 text-ink/85 hover:border-copper/60 hover:bg-plum/45'
+        }`}
+      >
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className="flex shrink-0 -space-x-1">
+            {palette.swatches.map((hex, i) => (
+              <span
+                key={i}
+                className="h-3.5 w-3.5 rounded-full border border-black/55"
+                style={{ backgroundColor: hex }}
+              />
+            ))}
+          </span>
+          <div className="min-w-0">
+            <div className="truncate font-sans text-xs font-medium">{palette.name}</div>
+            <div className="truncate text-[9px] text-ink/60">{palette.mood}</div>
+          </div>
+        </div>
+        {isSelected && <Check className="h-3.5 w-3.5 shrink-0 text-copper" />}
+      </button>
+    );
   };
 
   return (
@@ -36,23 +74,23 @@ export function PaletteSwitcher() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-2 w-[min(90vw,285px)] border border-copper/60 bg-obsidian/96 p-2.5 shadow-[0_18px_46px_rgba(0,0,0,0.82)] backdrop-blur-md"
+            className="mb-2 flex max-h-[68vh] w-[min(92vw,310px)] flex-col border border-copper/60 bg-obsidian/96 p-2.5 shadow-[0_18px_46px_rgba(0,0,0,0.82)] backdrop-blur-md"
           >
-            <div className="mb-2 flex items-center justify-between border-b border-copper/25 pb-2">
+            <div className="mb-2 flex shrink-0 items-center justify-between border-b border-copper/25 pb-2">
               <div>
                 <div className="text-[9px] tracking-[0.2em] text-copper uppercase">
-                  Preview Palettes
+                  Preview Combos ({SITE_PALETTES.length})
                 </div>
                 <div className="text-[10px] text-ink/70">
-                  Switch full site theme live
+                  Bg · Corner · Primary · Secondary
                 </div>
               </div>
               <div className="flex items-center gap-1">
                 {activeId !== DEFAULT_PALETTE_ID && (
                   <button
                     type="button"
-                    onClick={() => selectPalette(DEFAULT_PALETTE_ID)}
-                    title="Reset to Emerald & Copper default"
+                    onClick={() => setActiveId(DEFAULT_PALETTE_ID)}
+                    title="Reset to default palette"
                     className="cursor-pointer border border-ink/20 p-1 text-ink/70 transition-colors hover:border-copper hover:text-copper"
                   >
                     <RotateCcw className="h-3 w-3" />
@@ -69,68 +107,59 @@ export function PaletteSwitcher() {
               </div>
             </div>
 
-            <div className="space-y-1.5">
-              {SITE_PALETTES.map((palette) => {
-                const isSelected = palette.id === activeId;
-                return (
-                  <button
-                    key={palette.id}
-                    type="button"
-                    onClick={() => selectPalette(palette.id)}
-                    className={`flex w-full cursor-pointer items-center justify-between border px-2.5 py-2 text-left transition-colors ${
-                      isSelected
-                        ? 'border-copper bg-plum/90 text-ink'
-                        : 'border-ink/15 bg-obsidian/70 text-ink/85 hover:border-copper/60 hover:bg-plum/45'
-                    }`}
-                  >
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <span className="flex shrink-0 -space-x-1">
-                        {palette.swatches.map((hex, i) => (
-                          <span
-                            key={i}
-                            className="h-3.5 w-3.5 rounded-full border border-black/50"
-                            style={{ backgroundColor: hex }}
-                          />
-                        ))}
-                      </span>
-                      <div className="min-w-0">
-                        <div className="truncate font-sans text-xs font-medium">
-                          {palette.name}
-                        </div>
-                        <div className="truncate text-[9px] text-ink/60">
-                          {palette.mood}
-                        </div>
-                      </div>
-                    </div>
-                    {isSelected && <Check className="h-3.5 w-3.5 shrink-0 text-copper" />}
-                  </button>
-                );
-              })}
+            <div className="space-y-3 overflow-y-auto pr-0.5">
+              <div>
+                <div className="mb-1 px-0.5 text-[8.5px] tracking-[0.18em] text-copper uppercase">
+                  Multi-Color Combos
+                </div>
+                <div className="space-y-1.5">{comboPalettes.map(renderItem)}</div>
+              </div>
+
+              <div>
+                <div className="mb-1 px-0.5 text-[8.5px] tracking-[0.18em] text-copper uppercase">
+                  Classic Monochrome Themes
+                </div>
+                <div className="space-y-1.5">{classicPalettes.map(renderItem)}</div>
+              </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Compact Floating Palette Toggle Pill */}
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-label="Choose color palette preview"
-        className="flex cursor-pointer items-center gap-2 border border-copper/55 bg-obsidian/92 px-2.5 py-1.5 text-[9.5px] tracking-[0.14em] text-ink uppercase shadow-[0_8px_24px_rgba(0,0,0,0.65)] backdrop-blur-md transition-colors hover:border-copper hover:bg-plum"
-      >
-        <Palette className="h-3.5 w-3.5 shrink-0 text-copper" />
-        <span className="flex shrink-0 items-center gap-1">
-          {activePalette.swatches.map((hex, i) => (
-            <span
-              key={i}
-              className="h-2 w-2 rounded-full border border-white/25"
-              style={{ backgroundColor: hex }}
-            />
-          ))}
-        </span>
-        <span className="hidden sm:inline">{activePalette.name}</span>
-      </button>
+      {/* Compact Floating Toggle + 1-Click Next Combo Cycler */}
+      <div className="flex items-center border border-copper/55 bg-obsidian/92 shadow-[0_8px_24px_rgba(0,0,0,0.65)] backdrop-blur-md">
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-label="Choose color combo preview"
+          className="flex cursor-pointer items-center gap-2 px-2.5 py-1.5 text-[9.5px] tracking-[0.12em] text-ink uppercase transition-colors hover:bg-plum"
+        >
+          <Palette className="h-3.5 w-3.5 shrink-0 text-copper" />
+          <span className="flex shrink-0 items-center gap-1">
+            {activePalette.swatches.map((hex, i) => (
+              <span
+                key={i}
+                className="h-2 w-2 rounded-full border border-white/25"
+                style={{ backgroundColor: hex }}
+              />
+            ))}
+          </span>
+          <span className="hidden max-w-[138px] truncate lg:inline">
+            {activePalette.name}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={cycleNext}
+          title="Next color combo"
+          aria-label="Cycle next color combo"
+          className="cursor-pointer border-l border-copper/35 px-1.5 py-1.5 text-copper transition-colors hover:bg-plum hover:text-ink"
+        >
+          <ChevronRight className="h-3.5 w-3.5" />
+        </button>
+      </div>
     </div>
   );
 }
